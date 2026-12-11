@@ -14,9 +14,10 @@ Prices and service limits were checked on the date above against the sources at 
 | `04-scale-100k-members.md` | What to run at 100,000 |
 | `05-scale-1m-members.md` | What to run at 1,000,000 |
 | `06-100k-streams-in-one-hour.md` | The design that carries 100,000 streams in one hour, with the limits to raise and a runbook |
+| `07-real-world-references.md` | How Netflix, Hotstar, Prime Video, Mindvalley and AWS's own reference design are built, and what each means for this design |
 | `traffic_model.py` | The calculator behind every number. Change the assumptions at the top and run it again |
 
-Read `01` first, then the size file closest to where you are, then `06`.
+Read `01` first, then the size file closest to where you are, then `06`. File `07` is the outside evidence for the choices made in the others.
 
 ## The short version
 

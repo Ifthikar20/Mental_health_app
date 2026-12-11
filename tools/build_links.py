@@ -25,6 +25,10 @@ REPO_URL = "https://github.com/Ifthikar20/Mental_health_app"
 
 # (heading, substrings of the URL that put a link under it), first match wins
 TOPICS = [
+    ("How real streaming services are built",
+     ["netflix.com", "apnic.net", "wiki/Open_Connect", "streaminglearningcenter", "mux.com/blog", "classmethod.jp",
+      "systemdesign.one", "analyticsindiamag", "thenewstack.io", "arpitbhayani", "solutions/", "awslabs/video-on-demand",
+      "primevideotech", "infoq.com/news/2023/05", "thestack.technology", "fastly.com", "storyblok.com"]),
     ("Amazon CloudFront: delivery, signed access, plans, limits",
      ["cloudfront", "CloudFront", "PricingPlanManager", "cf_region", "repost.aws"]),
     ("Amazon S3 and upload scanning", ["/s3/", "AmazonS3", "amazon-s3", "guardduty"]),
@@ -50,6 +54,7 @@ DOCS = [
     ("docs/architecture/04-scale-100k-members.md", "What to run at 100,000"),
     ("docs/architecture/05-scale-1m-members.md", "What to run at 1,000,000"),
     ("docs/architecture/06-100k-streams-in-one-hour.md", "100,000 streams in one hour: design, limits, runbook"),
+    ("docs/architecture/07-real-world-references.md", "How real streaming services are built, and what each means here"),
     ("docs/architecture/traffic_model.py", "The calculator behind every figure"),
     ("design/README.md", "How the Figma file is organised, and how the glass banner is built"),
     ("design/figma-ledger.json", "Node ids for every screen, board, component and style"),
