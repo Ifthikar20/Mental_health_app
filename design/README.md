@@ -259,7 +259,8 @@ Figma keeps each of these in the file's version history, under these names:
 | How it works page, moving banners | The navy look, before the modern direction |
 | Modern direction: true black, condensed titles, trailer-first Program | The modern direction, with gradient footage, the Discussion tab and Download buttons |
 | Community only, built-in reader, floating tabs | Today's structural changes, still with gradient footage. Restore this one to get the footage look back |
-| Designed covers in place of footage | The current state |
+| Designed covers in place of footage | The cover system, before the session rows and the How it works page followed |
+| Designed covers, session figures, How it works brought in line | The current state, and the one to review |
 
 ## Sources
 
