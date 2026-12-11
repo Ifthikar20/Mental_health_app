@@ -2,6 +2,8 @@
 
 **Draft v1, 9 December 2026.** The product name is not final, so this document says "the platform."
 
+**Two decisions since, both on 10 December.** Talk lives only in Community: program and session pages carry no comments, so the first release in section 10 now needs a small Community in place of comments on lessons. And nothing can be downloaded: worksheets and books are read in a reader built into the app. [`architecture/08-no-downloads-and-the-reader.md`](architecture/08-no-downloads-and-the-reader.md) covers the second.
+
 This is a design for the wellness and mental health community platform: video programs, daily check-ins, community spaces and live sessions. It covers the architecture, how load balancing and scaling work, which framework to use and how it handles a request, the security design, the ways the system is likely to fail, and the harder problems around the code.
 
 Version numbers, cloud service behavior and legal points were checked on the date above against the sources in section 12. Traffic figures are assumptions to design against, not forecasts.
@@ -551,8 +553,8 @@ These are the hard parts that architecture does not solve.
 | Phase | Build | Leave for later |
 |---|---|---|
 | 0. Foundations | Repository, infrastructure as code, build pipeline with security checks, staging and production environments, sign-in, health checks, logging and alerts | |
-| 1. First release | Programs, video playback, progress, encrypted check-ins, comments on lessons with review before publishing, the moderation queue in the admin site, subscriptions. One API service and one worker service | Spaces, realtime, mobile app |
-| 2. Community | Spaces and cohorts, notifications, reporting and blocking, limits on new accounts, RDS Proxy, the first load test | Live sessions |
+| 1. First release | Programs, video playback, progress, the reader for worksheets and books, encrypted check-ins, one Community space per program with posts reviewed before publishing, the moderation queue in the admin site, subscriptions. One API service and one worker service | Cohorts, realtime, mobile app |
+| 2. Community | Spaces beyond one per program, cohorts, notifications, reporting and blocking, limits on new accounts, RDS Proxy, the first load test | Live sessions |
 | 3. Live and mobile | Live sessions using a streaming provider and its chat, the Flutter app, and the realtime service if instant updates prove necessary | Instructor tools |
 | 4. Scale | Read replicas, a search service, instructor publishing, a standby region | |
 

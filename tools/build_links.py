@@ -4,7 +4,7 @@
 It reads two things and writes one:
 
     design/figma-ledger.json   node ids of every screen and board in the Figma file
-    docs/**/*.md               every external source the documents cite
+    docs/**/*.md, design/*.md  every external source the documents cite
     LINKS.md                   the result
 
 Run it from anywhere after editing the documents or the ledger:
@@ -12,7 +12,8 @@ Run it from anywhere after editing the documents or the ledger:
     python3 tools/build_links.py
 
 Nothing is listed from memory. An external link appears here only if a document
-in docs/ cites it, and the documents only cite pages that were opened and read.
+in docs/ or design/ cites it, and the documents only cite pages that were opened
+and read.
 """
 import collections
 import glob
@@ -25,6 +26,13 @@ REPO_URL = "https://github.com/Ifthikar20/Mental_health_app"
 
 # (heading, substrings of the URL that put a link under it), first match wins
 TOPICS = [
+    ("Keeping content inside the app: the reader, DRM and screen capture",
+     ["readium", "edrlab", "thorium-web", "nutrient.io", "pixelmelt", "androidauthority", "heise.de",
+      "developer.android.com", "apple.com/forums", "apple.com/streaming/fps", "speke", "encryption-",
+      "implementing-digital-rights", "wiki/Widevine", "forasoft", "mux.com/blog/protect", "mux.com/docs/guides/protect",
+      "cloudflare.com/stream/viewing", "vdocipher", "private-content-signed-urls"]),
+    ("Design references on Dribbble", ["dribbble.com"]),
+    ("Browser features the designs rely on", ["web.dev", "webkit.org", "infoq.com/news/2026/12"]),
     ("How real streaming services are built",
      ["netflix.com", "apnic.net", "wiki/Open_Connect", "streaminglearningcenter", "mux.com/blog", "classmethod.jp",
       "systemdesign.one", "analyticsindiamag", "thenewstack.io", "arpitbhayani", "solutions/", "awslabs/video-on-demand",
@@ -55,8 +63,10 @@ DOCS = [
     ("docs/architecture/05-scale-1m-members.md", "What to run at 1,000,000"),
     ("docs/architecture/06-100k-streams-in-one-hour.md", "100,000 streams in one hour: design, limits, runbook"),
     ("docs/architecture/07-real-world-references.md", "How real streaming services are built, and what each means here"),
+    ("docs/architecture/08-no-downloads-and-the-reader.md", "Nothing leaves as a file: the built-in reader, the DRM decision, and where protection stops"),
     ("docs/architecture/traffic_model.py", "The calculator behind every figure"),
-    ("design/README.md", "How the Figma file is organised, and how the glass banner is built"),
+    ("design/README.md", "How the Figma file is organised: the cover system, the reader, the Creator page header and its scroll notes, the glass banner"),
+    ("design/references.md", "Which parts of the designs read as generated, what was changed, and the Dribbble shots that were looked at"),
     ("design/figma-ledger.json", "Node ids for every screen, board, component and style"),
     ("design/footage/", "Stand-in footage: the generator and the ten stills used in the designs"),
 ]
@@ -101,9 +111,12 @@ def figma_section(ledger):
 
 def sources_section():
     found = collections.OrderedDict()
-    for path in sorted(glob.glob(os.path.join(ROOT, "docs", "**", "*.md"), recursive=True)):
+    paths = glob.glob(os.path.join(ROOT, "docs", "**", "*.md"), recursive=True) + glob.glob(os.path.join(ROOT, "design", "*.md"))
+    for path in sorted(paths):
         rel = os.path.relpath(path, ROOT)
         for text, url in re.findall(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", open(path, encoding="utf-8").read()):
+            if "figma.com/" in url:  # the project's own file, listed under "Figma" above
+                continue
             entry = found.setdefault(url, {"text": text, "files": []})
             if rel not in entry["files"]:
                 entry["files"].append(rel)
@@ -113,7 +126,7 @@ def sources_section():
         heading = next((h for h, keys in TOPICS if any(k in url for k in keys)), OTHER)
         groups[heading].append((entry["text"], url, entry["files"]))
     out = ["## External sources", "",
-           f"{len(found)} pages, each cited by at least one document in `docs/`. "
+           f"{len(found)} pages, each cited by at least one document in `docs/` or `design/`. "
            "The file names after each link say where it is used.", ""]
     for heading, items in groups.items():
         if not items:

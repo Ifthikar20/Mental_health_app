@@ -1,8 +1,8 @@
 # Streaming at scale: architecture notes
 
-**Draft v2, 10 December 2026.** A companion to the [system design of 9 December](../system-design.md). That document covered the application: Django, load balancing, the database, security. This set covers the media: how video and audio are stored, encoded and delivered, what that takes at each size, and what happens when 100,000 streams start in one hour.
+**Draft v3, 10 December 2026.** A companion to the [system design of 9 December](../system-design.md). That document covered the application: Django, load balancing, the database, security. This set covers the media: how video and audio are stored, encoded and delivered, what that takes at each size, and what happens when 100,000 streams start in one hour.
 
-Prices and service limits were checked on the date above against the sources at the end of each file. Traffic figures are assumptions to design against, not forecasts. No load test was run and nothing was deployed, so every capacity figure here is the output of a model. The section "How sure each number is" sorts the statements in this set by where they come from, and "What changed in v2" lists the corrections made in the second pass.
+Prices and service limits were checked on the date above against the sources at the end of each file. Traffic figures are assumptions to design against, not forecasts. No load test was run and nothing was deployed, so every capacity figure here is the output of a model. The section "How sure each number is" sorts the statements in this set by where they come from, "What changed in v2" lists the corrections made in the second pass, and "What changed in v3" lists what followed from two decisions made later the same day: nothing can be downloaded, and talk lives only in Community.
 
 ## The files
 
@@ -15,9 +15,10 @@ Prices and service limits were checked on the date above against the sources at 
 | `05-scale-1m-members.md` | What to run at 1,000,000 |
 | `06-100k-streams-in-one-hour.md` | The design that carries 100,000 streams in one hour, with the limits to raise and a runbook |
 | `07-real-world-references.md` | How Netflix, Hotstar, Prime Video, Mindvalley and AWS's own reference design are built, and what each means for this design |
+| `08-no-downloads-and-the-reader.md` | What "nothing can be downloaded" takes: the reader built into the app for worksheets and books, what the rule means for video and audio, the DRM decision, and how far each protection really goes |
 | `traffic_model.py` | The calculator behind every number. Change the assumptions at the top and run it again |
 
-Read `01` first, then the size file closest to where you are, then `06`. File `07` is the outside evidence for the choices made in the others.
+Read `01` first, then the size file closest to where you are, then `06`. File `07` is the outside evidence for the choices made in the others. File `08` is the one to read before promising a creator that their work cannot be copied.
 
 ## The short version
 
@@ -149,6 +150,16 @@ The second pass checked each service claim against its source again. Corrections
 8. **Images.** New: section 10 of file `01`, a row in each cost table, and image requests in the big hour.
 9. **Interlaced uploads** are listed beside HDR as a case that needs the Professional tier.
 10. **Task cost.** "A few dollars" in file `06` is now a calculation from Fargate's published price.
+
+## What changed in v3
+
+Two decisions made later on 10 December, and what they changed here:
+
+1. **Nothing can be downloaded.** File `08` is new. In file `01`, the single audio file for offline listening is gone (item 3 above no longer applies), the `materials` bucket holds reader pages in place of original documents, the `/m/*` path serves one page at a time to the reader, and DRM moved from "not in this design" to an open decision.
+2. **Talk lives only in Community.** Program and session pages have no discussion tab and no comment list. This changes the build order in the system design, not the media pipeline.
+3. **Covers are drawn, not photographed.** The designs now draw session and program covers in the browser from a colour and a large figure. The image counts and costs in file `01`, section 10, and in the tables above assume an image on every card, so they are an upper bound.
+
+No price, traffic figure or capacity figure changed in v3, and `traffic_model.py` is unchanged.
 
 ## Terms
 

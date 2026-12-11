@@ -2,11 +2,11 @@
 
 The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design/SO7l8VNGYAUqqKLxbvcmyc/GoodSolace-web-designs). They cover the website first, at desktop width (1440). "GoodSolace" is a working name and may change.
 
-`figma-ledger.json` in this folder lists the node id of every screen, board, component and style, and [`LINKS.md`](../LINKS.md) turns those into links.
+`figma-ledger.json` in this folder lists the node id of every screen, board, component and style, and [`LINKS.md`](../LINKS.md) turns those into links. [`references.md`](references.md) records which parts of the designs read as generated, what was changed because of it, and the outside references that were looked at.
 
 ## What is in the file
 
-**Page "Screens".** Ten screens, each drawn once and shown in two themes. The Dark row is on top and the Light row is below it.
+**Page "Screens".** Eleven screens, each drawn once and shown in two themes. The Dark row is on top and the Light row is below it.
 
 | Screen | What it is for |
 |---|---|
@@ -15,13 +15,14 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 | 03 Program | One program: a trailer at the top, then its sessions, materials and creator |
 | 04 Watch | The player, with audio-only, captions and the session list |
 | 05 Creators | Browse creators and follow them |
-| 06 Creator page | One creator: banner, programs, live reminders |
-| 07 Community | Spaces and posts |
+| 06 Creator page | One creator: who they are, then programs, sessions, materials and live reminders |
+| 07 Community | Spaces and posts. The only place members talk |
 | 08 Check-in | The daily check-in |
 | 09 Live session | A live session with moderated questions |
 | 10 Write a post | Posting to a space |
+| 11 Reader | A worksheet or a book, read inside the app |
 
-**Page "Components".** The colour, spacing and radius variables, the text styles, the components the screens are made of, and the stand-in footage board.
+**Page "Components".** The colour, spacing and radius variables, the text styles, the components the screens are made of, and the old stand-in footage board.
 
 **Page "How it works".** A map of the design that points at every video and image and says where it comes from. It is not part of the product.
 
@@ -30,7 +31,7 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 | 00 Start here | What the page is for, the three kinds of marker, and how to play the banner |
 | 01 Banner in motion | The Home banner as a frame of its own, in dark and in light. These are the frames to play |
 | 02 The glass, layer by layer | The same banner four times, with one more layer switched on each time |
-| 03 Home | A half-size copy of Home with a numbered marker on the banner loop, the banner still, the thumbnails, the posters, the avatars and the progress row |
+| 03 Home | A half-size copy of Home with a numbered marker on the banner loop, the banner still, the covers, the avatars and the progress row |
 | 04 Watch | A half-size copy of Watch with the steps that follow pressing Play: permission, playlist, segments, progress, audio only, captions |
 | 05 From upload to screen | The flow from a creator's browser to a member's player, with the same step numbers as file `01` |
 | 06 100,000 streams in one hour | The three readings of that hour as bars against the limits AWS applies by default |
@@ -49,41 +50,153 @@ Colours are variables in a collection named `Color` with two modes, Dark and Lig
 | `Space` | The spacing scale |
 | `Radius` | Corner radii |
 
-Type is Instrument Sans for the interface and Sofia Sans Extra Condensed, bold and in capitals, for the large titles. Instrument Serif survives only as lettering on some program posters.
+Type is Instrument Sans for the interface, Sofia Sans Extra Condensed, bold and in capitals, for titles, covers and figures, and Literata for long reading in the reader.
+
+## What changed on 10 December, in order
+
+1. **The modern direction.** True black and clean white, condensed capital titles, a trailer-first Program page. Described under "The modern direction" below.
+2. **Talk lives in Community.** Next section.
+3. **Nothing is downloadable, and a reader is built in.** The two sections after that.
+4. **Floating tabs and a Creator page header with no hard edge.** After the reader.
+5. **Covers are designed, not photographed.** The largest visual change. It followed an audit of what read as generated, which is in [`references.md`](references.md).
+
+Each step has a saved version in Figma's history. "Versions to restore", at the end, lists them.
+
+## Talk lives in Community
+
+The Discussion tab is gone from Program and Watch, and so is the list of comments under a session. Community, in the top navigation, is the one place members talk. It already had a space for each program a member follows, so a conversation about a session happens in that program's space. A member reaches it from Community, not from the session.
+
+## Nothing is downloadable
+
+Every Download button is now Read, or Listen for audio. The buttons that fetched every material at once are gone. Read opens the reader. The Creator page lists a book among its materials, to show that a creator's own book is read in the same place.
+
+What the rule takes behind the screen, and where it stops, is in [`docs/architecture/08-no-downloads-and-the-reader.md`](../docs/architecture/08-no-downloads-and-the-reader.md).
+
+## The reader
+
+Screen 11. It takes the whole window, with no site navigation, so nothing competes with the page.
+
+- **The page.** A two-page spread at desktop width, each column 520 pixels wide, set in Literata at 19 on 31. A chapter opens with its number and its title in the condensed capitals.
+- **Controls float.** Back to the program at the top left. The book's title and author in the middle. Contents, text settings ("Aa"), search and bookmark at the top right. Previous and next at the edges. Progress at the foot, as the share read and the time left in the chapter.
+- **A highlight** is shown in the accent colour, underlined.
+- **Two quiet lines at the foot.** "Read here only. This book cannot be downloaded or printed." on the left, and the member mark, "Open on Sam K.'s account", on the right. File `08` explains the mark.
+- **One new variable.** `color/text/reading` is `mist/200` (`#D4D4DA`) in Dark and `ink/800` in Light. Pure white on true black is tiring over a long page, and this is softer while staying well above the contrast a reader needs.
+- **Three new text styles.** `reader/body`, `reader/body-italic` and `reader/chapter`.
+
+The book in the design is invented: "A quieter evening", by the invented creator Maya Okafor. The words on the page were written for the design.
+
+## Floating tabs
+
+The `Tab` component is a pill. The current tab has a glass fill and no underline. A row of tabs is a floating bar: a glass fill, a background blur and no dividing line under it. This is the same on Program, Watch and the Creator page.
+
+## The Creator page header
+
+- **No hard edge.** The banner is 640 tall and fades into the page colour over its last 220 pixels. There is no line under it.
+- **Who they are.** A card on the right says who the creator works with, how long they have practised, when their license was last checked, and what they offer here. It is the answer to "who is this" before a member presses Follow.
+- **Tabs float** at the foot of the banner.
+- **One sentence** ("12.4K followers. Live on Thursdays.") stands where four small pills stood.
+
+### How it should behave on scroll
+
+These are notes for the build. Nothing here is built, and the Figma screen shows the resting state only.
+
+| Scroll position | Top navigation | Banner | Tabs |
+|---|---|---|---|
+| At the top | No background. It sits on the banner | Full height. The name is large and the card is visible | A floating bar at the foot of the banner |
+| The first 240 pixels | Unchanged | The picture behind the glass moves at half the page's speed. The card fades out. The name shrinks toward 60% of its size | Ride up with the page |
+| Once the tabs reach the navigation | Turns solid in the page colour, with no line under it | Out of view | Stick 12 pixels under the navigation. A small avatar and the name appear at their left, and Follow at their right |
+| Scrolling back up | The same in reverse | | |
+
+Rules for whoever builds it:
+
+- Tie the movement to the scroll position, not to a timer, so it stops when the member stops.
+- Animate only `transform` and `opacity`. They do not make the page lay itself out again.
+- The tab bar's own blur is the only live blur on the page.
+- Members who ask their device for less motion get the two end states with no movement between them.
+
+A sketch, untested:
+
+```css
+.creator-tabs { position: sticky; top: calc(var(--nav-height) + 12px); z-index: 2; }
+.top-nav::before { content: ""; position: absolute; inset: 0; background: var(--color-bg-page); opacity: 0; }
+
+@supports (animation-timeline: scroll()) {
+  .creator-card    { animation: fade-out linear both; animation-timeline: scroll(root); animation-range: 0px 240px; }
+  .creator-name    { animation: shrink linear both;   animation-timeline: scroll(root); animation-range: 0px 240px; transform-origin: left bottom; }
+  .banner-loop     { animation: drift linear both;    animation-timeline: scroll(root); animation-range: 0px 640px; }
+  .top-nav::before { animation: appear linear both;   animation-timeline: scroll(root); animation-range: 520px 640px; }
+}
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes shrink   { to { transform: scale(0.6); } }
+@keyframes drift    { to { transform: translateY(160px); } }
+@keyframes appear   { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-card, .creator-name, .banner-loop { animation: none; }
+}
+```
+
+CSS scroll-driven animations (`animation-timeline`) shipped in Chrome and Edge 115 and in Safari 26, and Firefox turned them on by default in version 159 on 27 October 2026. That is recent. A member on an older browser gets the sticky tabs, and a class set by an `IntersectionObserver` switches the navigation between its two states with no movement in between.
+
+## Covers are designed, not photographed
+
+The first designs used soft gradient scenes wherever the product would later show footage. They read as generated, and there is no real footage yet to put in their place. So covers no longer pretend to be photographs.
+
+- **Every program has one flat colour.** Ten paint styles, `cover/01 ember` to `cover/10 plum`.
+- **A session card** shows that colour and one large figure in the condensed capitals: the session number ("03"), the length of a single short practice ("2 MIN"), or the day of a live session ("SAT").
+- **A program poster** shows the colour and the title, in the same capitals. The serif italic is gone, so the designs have one display voice.
+- **Session rows** on Program and Watch carry the session number in the colour block.
+- **The player frame, the trailer and the banner** take the program's colour too.
+- **An avatar** takes the colour of its creator's main program. The paint styles `tone/01` to `tone/10` hold the same ten values.
+
+| Program | Cover |
+|---|---|
+| Sleep and winding down (Maya Okafor) | `cover/03 aubergine`, `#3A2A55` |
+| Steady under pressure (Dr. Lena Park) | `cover/02 deep water`, `#123C4A` |
+| The quiet hour (Tomas Reyes) | `cover/06 night`, `#1B2547` |
+| Scrolling less (Aisha Bello) | `cover/09 sea glass`, `#1F6B63` |
+| Soft mornings (Hana Mori) | `cover/05 dawn`, `#B56A4A` |
+| Boundaries at work (Daniel Osei) | `cover/07 clay`, `#A8552E` |
+| The worry loop (Maya Okafor) | `cover/10 plum`, `#5B2440` |
+| Steady mornings (Maya Okafor) | `cover/01 ember`, `#8A3B24` |
+
+`cover/04 moss` (`#2E4630`) and `cover/08 slate` (`#5D6670`) are used only on avatars so far.
+
+Also changed in the same pass: clusters of small tags became one tag and a plain sentence, and each creator card gained a line saying what that creator helps with.
+
+In the product a cover is a few lines of CSS and no image request. A creator who uploads artwork gets an image in its place, through the image route in file `01`, section 10.
+
+What this does not solve: the player, the trailer and the banner are where film will play, and in the designs they are flat frames. The first real photographs and footage of real creators will do more for these screens than any further design change.
 
 ## The modern direction
 
-On 10 December the designs moved toward the look of current streaming products. The reference was a program page on Mindvalley that you shared: a trailer playing at the top, a very large condensed title, one clear action, a line of counts, and tabs. Those are patterns that many services use, and the designs take the patterns. They do not take that page's typeface, colours, wording, layout measurements or imagery.
+Earlier on 10 December the designs moved toward the look of current streaming products. The reference was a program page on Mindvalley that you shared: a trailer playing at the top, a very large condensed title, one clear action, a line of counts, and tabs. Those are patterns that many services use, and the designs take the patterns. They do not take that page's typeface, colours, wording, layout measurements or imagery.
 
 | What changed | Before | Now |
 |---|---|---|
 | Dark theme | Navy backgrounds and navy-tinted greys | True black, with neutral greys for surfaces and borders |
 | Light theme | Blue-tinted whites and greys | Clean white, with neutral greys |
-| Primary button | Amber pill | A white pill on dark and a black pill on light. Amber stays as the accent for tags, progress and the active tab |
+| Primary button | Amber pill | A white pill on dark and a black pill on light. Amber stays as the accent for tags and progress |
 | Large titles | Instrument Serif, italic | Sofia Sans Extra Condensed, bold, capitals |
-| Glass | A purple tint | A neutral smoked tint, so the footage gives the colour |
-| Program page | Title over a glass banner | A trailer first: a large rounded video with pause, sound and full-screen controls, then the title, the creator, the tags and the synopsis beside one primary action, then tabs |
+| Glass | A purple tint | A neutral smoked tint |
+| Program page | Title over a glass banner | A trailer first: a large rounded video with pause, sound and full-screen controls, then the title, the creator and the synopsis beside one primary action, then tabs |
 
-Because colours are variables and the titles share two text styles, most of this was a change to a handful of values, and every screen followed. The Program page was rebuilt by hand in both themes.
-
-The trailer in the designs is drawn with shapes (a sky, a sun, three ridges, mist), so it stays sharp at any size and can move. It stands in for a real trailer, which would be filmed.
+The trailer in the designs is a flat poster frame: the program's colour, a pale disc and a darker band along the foot. It stands in for a real trailer, which would be filmed.
 
 A trailer that plays by itself is not free to deliver. Section 9 of [`docs/architecture/01-media-pipeline.md`](../docs/architecture/01-media-pipeline.md) has the arithmetic and the rules that keep it small.
 
-To return to the earlier look, restore the Figma version named "How it works page, moving banners".
-
 ## The glass banner
 
-The banners on Home and the Creator page play a video behind frosted glass. The Program page had one too, and now opens with a clear trailer (see "The modern direction" below). The viewer can tell something is moving and cannot make out what. Bottom layer first:
+The banners on Home and the Creator page play a video behind frosted glass. Bottom layer first:
 
 | Layer | What it is |
 |---|---|
-| `Background video` | The moving picture. In Figma it is an image fill that drifts and slowly grows, and in the product it is a short muted loop |
-| `Moving light` | Three large blurred shapes that drift and fade behind the glass. They exist only in Figma, to stand in for motion in the footage |
-| `Glass` | A tint over everything behind it, with a background blur of 72 and a little grain. The tint is the variable `color/bg/glass-pane`: `#08080A` at 50% in Dark, `#FAFAFB` at 70% in Light |
+| `Background video` | The moving picture. In Figma it is the program's flat cover colour, and in the product it is a short muted loop |
+| `Moving light` | One pale disc that drifts and fades behind the glass. It exists only in Figma, to stand in for motion in the footage |
+| `Glass` | A tint over everything behind it, with a background blur of 36 and a little grain. The tint is the variable `color/bg/glass-pane`: `#08080A` at 50% in Dark, `#FAFAFB` at 70% in Light |
 | `Sheen` | A faint diagonal highlight, as light would fall across a pane |
-| `Glass edge` | A one-pixel border |
-| `scrim` | A soft darkening behind the text. Dark theme only |
+| `scrim` | A darkening behind the text. It is still in the file and switched off, because a flat field does not need it. Switch it on again when real footage goes in |
+| `fade into page` | The foot of the banner fades into the page colour, so there is no edge |
 | `Top nav` and the content | Navigation, title, description, buttons |
 | `Pause background` | A small button that stops the motion. It is always there |
 
@@ -116,36 +229,42 @@ The script that goes with it sets the video's source and calls `play()` only aft
 
 The glass banners on Home and the Creator page, in both themes, are animated with Figma Motion keyframes on a ten-second timeline:
 
-- `Background video` scales from 1.12 to 1.2 and back, and slides 56 pixels to the left and back. The scale keeps its edges out of view while it slides.
-- Each shape in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
+- The disc in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
+- `Background video` still scales from 1.12 to 1.2 and slides 56 pixels and back. On a flat field that shows nothing. The keyframes are kept for the day footage goes in.
 - The first and last keyframes match, so the motion can loop.
-- The Program trailer has its own motion on the same timeline length: the sun rises a little, the three ridges slide at different speeds, and the mist drifts.
+- The Program trailer has its own motion on the same timeline length: the disc rises a little and the band along the foot slides.
 
 To watch it, open the frame named `01 Banner in motion` on the "How it works" page, switch to Figma Motion, and press Play on the timeline or tap the spacebar. The canvas, and any screenshot of it, shows the resting frame. A timeline belongs to a top-level frame, so each screen that has a banner has its own, and so do boards 02 and 03.
 
 What was checked and what was not:
 
-- The keyframes were read back from the file after they were written, and every timeline reports ten seconds.
-- Figma rendered a ten-second MP4 of the dark banner from those keyframes without an error.
-- Nobody has watched that render or the timeline yet. The environment that built the file could not download from Figma's file host, and Figma's scripting interface there does not export animated frames. Treat the motion as unreviewed until you have pressed Play.
+- The keyframes were read back from the file after they were first written, and every timeline reported ten seconds. They were not read back again after the cover change, which removed layers and left the remaining tracks alone.
+- Figma rendered a ten-second MP4 of the dark banner from the earlier keyframes without an error.
+- Nobody has watched a render or the timeline. The environment that built the file could not download from Figma's file host, and Figma's scripting interface there does not export animated frames. Treat the motion as unreviewed until you have pressed Play.
 
 ## Stand-in footage
 
-The pictures in the designs are not photographs. `footage/gen.py` draws ten slow, quiet scenes with numpy and Pillow, and the designs use them wherever the product will later show licensed or commissioned footage. There are no people in them.
-
-| File | Used for in the designs |
-|---|---|
-| `still-01-ember-dusk.jpg` | Home banner, session and program cards |
-| `still-02-deep-water.jpg` | Session and program cards |
-| `still-03-violet-hour.jpg` | Cards |
-| `still-04-moss-light.jpg` | Cards |
-| `still-05-dawn.jpg` | Cards |
-| `still-06-night-field.jpg` | Cards |
-| `still-07-clay-sun.jpg` | Cards |
-| `still-08-fog.jpg` | Cards |
-| `still-09-sea-glass.jpg` | Cards |
-| `still-10-plum.jpg` | Creator banner, cards |
+`footage/gen.py` draws ten slow, quiet scenes with numpy and Pillow, and the first designs used them wherever the product would show footage. Since the cover change the designs no longer use them. The generator and the stills stay here as a record, and the board that shows them is still on the Components page.
 
 To draw them again: `python3 design/footage/gen.py`. It writes its output beside itself.
 
-Creator avatars are solid tones for the same reason: the designs contain no pictures of real people.
+There are no pictures of real people anywhere in the designs.
+
+## Versions to restore
+
+Figma keeps each of these in the file's version history, under these names:
+
+| Version | What it holds |
+|---|---|
+| How it works page, moving banners | The navy look, before the modern direction |
+| Modern direction: true black, condensed titles, trailer-first Program | The modern direction, with gradient footage, the Discussion tab and Download buttons |
+| Community only, built-in reader, floating tabs | Today's structural changes, still with gradient footage. Restore this one to get the footage look back |
+| Designed covers in place of footage | The current state |
+
+## Sources
+
+Checked on 10 December 2026, for the note on scroll behaviour.
+
+- [web.dev: new to the web platform in October 2026](https://web.dev/blog/web-platform-10-2026) (scroll-driven animations in every major browser, with version numbers)
+- [InfoQ: Firefox 159 enables CSS scroll-driven animations](https://infoq.com/news/2026/12/firefox-159-scroll-animations) (the date)
+- [WebKit: a guide to scroll-driven animations with just CSS](https://www.webkit.org/blog/17101/a-guide-to-scroll-driven-animations-with-just-css/)

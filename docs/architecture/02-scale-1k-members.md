@@ -36,7 +36,7 @@ The AWS figure is $0 for CloudFront (0.63 TB and 1.1 million requests both sit i
 
 The two-to-three-week estimate is my judgment for one experienced developer, not a measured figure.
 
-If you build the AWS pipeline now anyway, for instance because audio-only streaming and downloads matter at launch, everything in file `01` applies unchanged. It has no fixed monthly cost, so running it small is not wasteful.
+If you build the AWS pipeline now anyway, for instance because audio-only streaming matters at launch, everything in file `01` applies unchanged. It has no fixed monthly cost, so running it small is not wasteful.
 
 ## What to run
 

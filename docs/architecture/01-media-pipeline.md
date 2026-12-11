@@ -19,7 +19,7 @@ CREATOR'S BROWSER
    |     |    5. status updates         +-------------------+   originals   +-------------------+
    |     +----------------------------- | Worker (Celery)   | ------------> | S3: masters       |
    |                                    | probe, scan,      |               +-------------------+
-   |                                    | submit, publish   |   images, download files
+   |                                    | submit, publish   |   images, reader pages
    |                                    +-------------------+ ------------------------+
    |                                              |  4. encoding job                  |
    |                                              v                                   v
@@ -41,7 +41,8 @@ MEMBER'S PLAYER ----------------------------------------------------------------
 Three things to notice:
 
 - The file a creator uploads never passes through the API, and neither does anything a member watches. The API hands out permission and keeps records.
-- Members never receive a creator's original file. They receive renditions that MediaConvert produced from it, or images that the worker produced from it.
+- Members never receive a creator's original file. They receive renditions that MediaConvert produced from it, or images and reader pages that the worker produced from it.
+- Nothing is offered as a download. That was decided on 10 December 2026, and file `08` covers what it takes.
 - Steps 6 and 8 are the only requests a playing stream makes to your servers.
 
 ## 2. The S3 buckets
@@ -53,7 +54,7 @@ Use one bucket per trust level and lifetime. Each bucket then has one kind of re
 | `uploads` | Raw files exactly as creators send them. Treat as untrusted | Creators' browsers, through presigned URLs | The worker | Standard. Unfinished multipart uploads are aborted after 2 days. Files are deleted 14 days after upload |
 | `masters` | The approved original of every session and image | The worker | The worker, when something is encoded again | Versioning on. Moved to Glacier Instant Retrieval after 30 days |
 | `media` | Encoded renditions, playlists, images, caption files, banner loops | MediaConvert and the worker | CloudFront only | Standard. A path is never overwritten once written |
-| `materials` | Worksheets and other downloads | The worker, after a scan | CloudFront only | Standard |
+| `materials` | Worksheets, guides and books, as the pages and chapters the reader shows (file `08`). Never the original document | The worker, after a scan | CloudFront only | Standard |
 | `static` | The built web app | The deploy pipeline | CloudFront only | Standard. Old builds expire after 90 days |
 | `live-recordings` | Recordings that Amazon IVS writes during live sessions | Amazon IVS | The worker | Standard. Deleted 30 days after the replay is published |
 | `logs` | CloudFront and S3 access logs | AWS log delivery | Whoever analyses them, through Athena | Standard. Expire after 90 days unless policy needs longer |
@@ -82,7 +83,6 @@ v/{asset_id}/{rev}/captions/en.vtt         captions, when the session has them
 
 a/{asset_id}/{rev}/main.m3u8               an audio-only session, packaged the same way
 a/{asset_id}/{rev}/main_audio...
-a/{asset_id}/{rev}/download.m4a            the same audio as one file, made by the worker
 
 b/{program_id}/{rev}/loop.mp4              the banner loop behind the glass
 i/{image_id}/{rev}/{width}.webp            images: thumbnails, posters, avatars (section 10)
@@ -100,11 +100,11 @@ S3 serves at least 3,500 writes and 5,500 reads a second for each key prefix and
 1. The creator's browser calls `POST /api/uploads` with the file's name, size and type. The API checks that the caller is an approved creator, that the type is on the allow-list and that the size is under the limit (for example 10 GB for video, 500 MB for audio, 25 MB for a PDF or an image). It creates a `media_asset` row with status `uploading`, starts a multipart upload, and returns presigned addresses for the parts.
 2. The browser sends the parts straight to S3, a few at a time, retrying any that fail. It then calls `POST /api/uploads/{id}/complete`, and the API tells S3 to assemble the file.
 3. S3 emits an "object created" event. Turn on EventBridge notifications for the bucket and route the event to an SQS queue that a Celery worker reads.
-4. The worker inspects the file with `ffprobe` and rejects anything that is not the media it claims to be. Files that members will download, such as PDFs, are also scanned for malware. GuardDuty Malware Protection for S3 does this for newly uploaded objects in a bucket you select. With tagging turned on, it writes the verdict as an object tag named `GuardDutyMalwareScanStatus` (for example `NO_THREATS_FOUND`). It also sends the verdict to EventBridge, so the worker can wait for the verdict before copying a file anywhere.
+4. The worker inspects the file with `ffprobe` and rejects anything that is not the media it claims to be. Documents, such as PDFs and books, are also scanned for malware before the worker opens them. GuardDuty Malware Protection for S3 does this for newly uploaded objects in a bucket you select. With tagging turned on, it writes the verdict as an object tag named `GuardDutyMalwareScanStatus` (for example `NO_THREATS_FOUND`). It also sends the verdict to EventBridge, so the worker can wait for the verdict before copying a file anywhere.
 5. For video and audio, the worker submits a MediaConvert job (section 4). MediaConvert reports the result as a "MediaConvert Job State Change" event with status `COMPLETE` or `ERROR`, which reaches the worker through the same EventBridge and SQS route. On `COMPLETE` the worker records the renditions from the file paths in the event, makes the thumbnail (section 10), copies the original to `masters`, deletes it from `uploads`, and sets the status to `in review`.
 6. A person reviews the session. Only then does the status become `published`.
 
-Why this shape: presigned addresses expire within the hour and are tied to that one upload, the uploads bucket is never connected to CloudFront, and encoding rewrites every media file, so no video, audio or image a creator sends reaches a member unchanged. Documents are scanned instead.
+Why this shape: presigned addresses expire within the hour and are tied to that one upload, the uploads bucket is never connected to CloudFront, and encoding rewrites every media file, so no video, audio or image a creator sends reaches a member unchanged. Documents are scanned and then converted into pages for the reader (file `08`), so they do not reach a member as files either.
 
 Celery on SQS is already in the 9 December design, so this needs no new moving parts. AWS Step Functions becomes worth adding when the workflow grows more steps, such as translated captions.
 
@@ -150,7 +150,7 @@ AWS's pricing examples price each output by the features it uses. The Basic tier
 
 - **Captions.** HLS carries captions as a subtitle playlist that the top-level playlist points to, and that is where the iPhone's own player looks for them. Either run sessions that have captions on the Professional tier and let MediaConvert package them, or stay on Basic and have the worker write a second top-level playlist that adds the caption track. Captions are in the designs, so decide this early. Professional is the simpler choice and costs about $2 more per hour of video, once.
 - **Loudness.** A quiet meditation should not be followed by a loud lesson. Either normalize in the worker before the job (ffmpeg's `loudnorm` filter rewrites the audio track and can copy the video untouched), or let MediaConvert do it on the Professional tier, where normalization is billed as an add-on: about 40 cents per hour of audio in total against 18 cents on Basic. Apple asks podcasters for about -16 LKFS with true peaks under -1 dBFS, which is a sensible target for spoken sessions too.
-- **DRM.** Not in this design. Signed cookies stop link sharing. Nothing stops a paying member from recording the screen, DRM included. Add it only if a licensing partner requires it.
+- **DRM.** An open decision since 10 December, when "nothing can be downloaded" became a rule. Signed cookies stop link sharing. They do not stop a signed-in member from saving the stream with a free tool, and DRM does. Nothing stops a member from recording the screen on every device, DRM included. File `08`, section 4, has what DRM involves, what it costs here and a recommendation on timing.
 - **HDR uploads.** Recent iPhones record HDR video unless the owner turns it off. Converting HDR to standard range is done by MediaConvert's color corrector, a Professional feature that AWS says carries no extra charge within that tier. Detect HDR in the inspection step, then either send those jobs to the Professional tier or ask the creator to export in standard range.
 - **Interlaced uploads.** Rare, from older cameras. The deinterlacer is also Professional. Treat these the same way as HDR.
 
@@ -160,7 +160,7 @@ There are three kinds of audio in the product, and each streams a little differe
 
 **The sound of a video session.** Because audio is a separate output, the player fetches video segments and audio segments side by side. When a member chooses "audio only" or locks the phone, the app loads the audio rendition's own playlist (`main_audio.m3u8` in the listing above) at the same position and stops fetching video. An HLS player accepts a single rendition's playlist as readily as the top-level one. There is no second encode and no second copy. Every video session is also an audio session at no extra cost.
 
-**Audio-only sessions.** Guided practices and sleep audio are encoded to the same 96 kbps AAC output and packaged the same way. The worker then joins that encoded audio into one `download.m4a` with ffmpeg, without encoding it again, so the download adds no MediaConvert charge.
+**Audio-only sessions.** Guided practices and sleep audio are encoded to the same 96 kbps AAC output and packaged the same way, as segments. An earlier draft also had the worker join the audio into one file for downloading. That file is gone: one address that holds a whole session is the easiest thing in the product to save.
 
 **Live audio.** Covered in section 8. Amazon IVS bills listeners who receive only audio at one tenth of its 720p rate.
 
@@ -176,10 +176,10 @@ How audio compares with video:
 
 Choices specific to audio:
 
-- **HLS or a single file.** Use HLS for anything longer than about three minutes. It starts quickly, a member can jump to minute 20 without downloading minutes 1 to 19, it follows the same access rule as video, and it leaves room for a second bitrate later. Use the single `.m4a` for short clips and for downloads. Write it with its index at the front of the file (ffmpeg's `faststart` option) so playback can start before the download ends.
+- **HLS for everything.** It starts quickly, a member can jump to minute 20 without fetching minutes 1 to 19, it follows the same access rule as video, and it leaves room for a second bitrate later. Nothing is published as a single audio file, however short.
 - **One bitrate is enough to start.** 96 kbps stereo is small enough for nearly any connection. Add a 48 kbps output only if playback data shows members stalling.
 - **Behaviour.** Audio keeps playing with the screen locked or the app in the background, shows controls on the lock screen, offers a sleep timer that fades out, and remembers the position. On the web that is the Media Session API. In Flutter, packages such as `just_audio` with `audio_service` provide it.
-- **Downloads.** For offline listening in the mobile app, fetch `download.m4a` through a signed URL and keep it in the app's private storage.
+- **No downloads.** There is no offline listening. If the mobile app needs it one day, the only form that fits the rule is a copy the app keeps encrypted and nothing else can open. File `08`, section 6.
 
 ## 6. Delivery
 
@@ -189,7 +189,7 @@ Give media its own CloudFront distribution on its own hostname, separate from th
 |---|---|---|---|
 | `/v/*` and `/a/*` | `media` bucket | Members holding signed cookies for that session | One year. Nothing from the request (cookies, headers, query strings) is part of the cache key |
 | `/b/*` and `/i/*` | `media` bucket | Anyone | One year |
-| `/m/*` | `materials` bucket | A signed URL that expires in 5 minutes | Minutes |
+| `/m/*` | `materials` bucket | The reader, through signed URLs that each open one page or one chapter for two minutes (file `08`) | One year |
 
 Other settings:
 
@@ -270,7 +270,9 @@ Rules that keep it in hand: cap an autoplaying trailer at the 540p rendition, st
 
 ## 10. Images
 
-Every screen in the designs is mostly images: a thumbnail on each session card, a poster on each program, an avatar on each creator, a still behind each banner. They follow the same rule as video. The creator's file is never served. The worker makes fixed versions from it, and CloudFront serves those from paths that never change.
+Images follow the same rule as video. The creator's file is never served. The worker makes fixed versions from it, and CloudFront serves those from paths that never change.
+
+Since 10 December the designs draw session and program covers in the browser, from the program's colour and a large figure, so a card needs no image unless its creator uploads artwork. Avatars, banner stills and uploaded artwork still take the route below. The counts and costs in this section assume an image on every card, which makes them an upper bound.
 
 | Image | Shape | Widths made | Comes from |
 |---|---|---|---|
@@ -310,6 +312,7 @@ Images are about 1.4% of the data that sessions are, but about 21% of the reques
 | Risk | Control |
 |---|---|
 | A member shares a playback link | Signed cookies cover one session and expire within hours. Limit authorizations per member, and watch for one account authorizing from many networks |
+| A member saves a session or a book | No download exists and no complete file reaches the device. Beyond that it is the DRM decision and its limits, in file `08` |
 | Someone finds the bucket address | Block Public Access, and a bucket policy that admits only CloudFront |
 | A harmful file is uploaded | Type and size limits, a bucket that is never served, inspection and scanning, and encoding that rewrites every media file and image |
 | An image gives away where it was taken | The worker removes metadata from every image before it is served |

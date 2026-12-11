@@ -14,12 +14,14 @@ As of 10 December 2026 there is **no application code** in this repository. Noth
 |---|---|
 | [`docs/system-design.md`](docs/system-design.md) | The application: one Django codebase on AWS, how load balancing and scaling work, the security design, how it is likely to break, and a build order. Written 9 December 2026 |
 | [`docs/architecture/`](docs/architecture/00-README.md) | Streaming at scale. How video, audio and images are stored, encoded and delivered, one file per audience size (1,000, 10,000, 100,000 and 1,000,000 members), and a design for 100,000 streams in one hour. Start with `00-README.md` |
+| [`docs/architecture/08-no-downloads-and-the-reader.md`](docs/architecture/08-no-downloads-and-the-reader.md) | What "nothing can be downloaded" takes: the reader built into the app, the DRM decision, and how far each protection really goes |
 | [`docs/architecture/traffic_model.py`](docs/architecture/traffic_model.py) | The calculator behind every figure in those files |
-| [`design/`](design/README.md) | How the Figma file is organised, how the glass banner is built, and the stand-in footage used in the designs |
+| [`design/`](design/README.md) | How the Figma file is organised, the cover system, the reader, the Creator page header and how it should behave on scroll, and how the glass banner is built |
+| [`design/references.md`](design/references.md) | Which parts of the designs read as generated and what was changed, with the Dribbble shots that were looked at |
 | [`LINKS.md`](LINKS.md) | Every link in one place: the Figma file and each screen in it, the documents here, and every external source the documents cite |
 | [`tools/build_links.py`](tools/build_links.py) | Rebuilds `LINKS.md` from the documents and the Figma ledger |
 
-## The design in six lines
+## The design in eight lines
 
 1. **One Django application**, split into modules, running as containers on AWS behind CloudFront and a load balancer. PostgreSQL for data, Redis for caching and playback positions, a queue feeding background workers.
 2. **Media never passes through the application servers.** S3 stores it and CloudFront delivers it. The API only decides who may watch and records progress.
@@ -27,6 +29,8 @@ As of 10 December 2026 there is **no application code** in this repository. Noth
 4. **Audio is close to free to deliver**, so every video session is also offered as audio.
 5. **What a member watches is health information.** Playback history, check-ins and journals are readable by that member only.
 6. **Two themes, one set of screens.** The designs are drawn once and shown in dark and light through colour variables.
+7. **Nothing can be downloaded.** Sessions play in the app, and worksheets and books open in a reader built into it. No download exists and no complete file reaches the device. A screenshot cannot be stopped everywhere, and the documents say so.
+8. **Talk lives in Community.** Program and session pages carry no comments.
 
 Each line is argued in the documents above, with its sources.
 

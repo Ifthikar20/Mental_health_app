@@ -20,7 +20,8 @@
       "07 Community": "27:1120",
       "08 Check-in": "27:1423",
       "09 Live session": "27:1536",
-      "10 Write a post": "11:591"
+      "10 Write a post": "11:591",
+      "11 Reader": "76:2719"
     },
     "Light": {
       "01 Onboarding": "32:1486",
@@ -32,7 +33,8 @@
       "07 Community": "32:1887",
       "08 Check-in": "32:1946",
       "09 Live session": "32:1980",
-      "10 Write a post": "32:2018"
+      "10 Write a post": "32:2018",
+      "11 Reader": "77:2728"
     }
   },
   "themes": {
@@ -49,11 +51,11 @@
   "glassBanners": {
     "layers": [
       "Background video",
-      "Moving light",
+      "Moving light (one disc)",
       "Glass",
       "Sheen",
-      "Glass edge",
-      "scrim/*",
+      "scrim/* (switched off)",
+      "fade into page",
       "Top nav",
       "content",
       "Pause background"
@@ -69,25 +71,15 @@
       }
     },
     "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #08080A @0.50, Light -> glass/day #FAFAFB @0.70",
-    "backgroundBlur": 72
+    "backgroundBlur": 36
   },
   "footage": {
     "board": "37:2836",
     "note": "44:2860",
-    "paintStyles": [
-      "art/01 ember dusk",
-      "art/02 deep water",
-      "art/03 violet hour",
-      "art/04 moss light",
-      "art/05 dawn",
-      "art/06 night field",
-      "art/07 clay sun",
-      "art/08 fog",
-      "art/09 sea glass",
-      "art/10 plum"
-    ]
+    "paintStyles": [],
+    "status": "No longer used in the designs since the cover system. The ten art/* image styles became the ten cover/* flat colours."
   },
-  "avatarTones": "paint styles tone/01..10 (solid), applied to 44 creator avatar nodes on the Screens page",
+  "avatarTones": "paint styles tone/01..10 (solid, same ten values as cover/01..10), one per creator, applied to the creator avatar nodes on both pages",
   "components": {
     "Wordmark": "3:61",
     "Button": "3:76",
@@ -157,7 +149,8 @@
   "fonts": [
     "Instrument Sans",
     "Instrument Serif",
-    "Sofia Sans Extra Condensed"
+    "Sofia Sans Extra Condensed",
+    "Literata"
   ],
   "textStyles": [
     "display/large",
@@ -175,16 +168,21 @@
     "ui/link",
     "ui/link-small",
     "art/lettering-hero",
-    "art/lettering-serif",
-    "art/lettering-sans",
-    "art/lettering-large"
+    "art/lettering-poster",
+    "art/lettering-poster-alt",
+    "art/lettering-large",
+    "reader/body",
+    "reader/body-italic",
+    "reader/chapter"
   ],
   "savedVersions": {
     "streaming direction": "2431515226546105389",
     "light and dark": "2431522282779845013",
     "glass banners and scene stills": "2431534870678182820",
     "how it works and moving banners": "2431558729202891028",
-    "modern direction": "2431569789278067190"
+    "modern direction": "2431569789278067190",
+    "community only, reader, floating tabs": "2431568143796961943",
+    "designed covers in place of footage": "2431581201017107937"
   },
   "howItWorks": {
     "page": "56:2852",
@@ -237,5 +235,51 @@
       "Light": "32:1588"
     }
   },
-  "direction": "v3 modern: neutral true black and clean white, condensed capital titles, inverse pill buttons, trailer-first Program page"
+  "direction": "v4: designed covers (one flat colour per program and a large figure), one display voice, floating tabs, Community as the only place for talk, a built-in reader, nothing downloadable",
+  "covers": {
+    "paintStyles": {
+      "cover/01 ember": "#8A3B24",
+      "cover/02 deep water": "#123C4A",
+      "cover/03 aubergine": "#3A2A55",
+      "cover/04 moss": "#2E4630",
+      "cover/05 dawn": "#B56A4A",
+      "cover/06 night": "#1B2547",
+      "cover/07 clay": "#A8552E",
+      "cover/08 slate": "#5D6670",
+      "cover/09 sea glass": "#1F6B63",
+      "cover/10 plum": "#5B2440"
+    },
+    "programs": {
+      "Sleep and winding down": "cover/03 aubergine",
+      "Steady under pressure": "cover/02 deep water",
+      "The quiet hour": "cover/06 night",
+      "Scrolling less": "cover/09 sea glass",
+      "Soft mornings": "cover/05 dawn",
+      "Boundaries at work": "cover/07 clay",
+      "The worry loop": "cover/10 plum",
+      "Steady mornings": "cover/01 ember"
+    },
+    "figureRule": "session number, else the length of a single practice, else the day of a live session",
+    "figureLayer": "cover figure, in the Title card and Session row components"
+  },
+  "reader": {
+    "Dark": "76:2719",
+    "Light": "77:2728",
+    "book": "A quieter evening, by Maya Okafor (both invented)"
+  },
+  "newVariables": {
+    "color/text/reading": "VariableID:76:2715 (Dark -> mist/200 #D4D4DA, Light -> ink/800)",
+    "mist/200": "VariableID:76:2714"
+  },
+  "tabs": "Tab component 18:327 is a pill; tab rows are floating glass bars with no dividing line",
+  "creatorHeader": {
+    "Dark": "25:1054",
+    "Light": "32:1786",
+    "height": 640,
+    "layers": [
+      "who they are",
+      "tabs",
+      "fade into page"
+    ]
+  }
 }
