@@ -79,7 +79,7 @@
     "paintStyles": [],
     "status": "No longer used in the designs since the cover system. The ten art/* image styles became the ten cover/* flat colours."
   },
-  "avatarTones": "paint styles tone/01..10 (solid, same ten values as cover/01..10), one per creator, applied to the creator avatar nodes on both pages",
+  "avatarTones": "paint styles tone/01..10, all ink/800 since 11 December",
   "components": {
     "Wordmark": "3:61",
     "Button": "3:76",
@@ -183,7 +183,9 @@
     "modern direction": "2431569789278067190",
     "community only, reader, floating tabs": "2431568143796961943",
     "designed covers in place of footage": "2431581201017107937",
-    "designed covers, session figures, how it works in line (current)": "2431574763408276731"
+    "designed covers, session figures, how it works in line (current)": "2431574763408276731",
+    "before the quiet direction (colour covers)": "2431767014185095775",
+    "quiet direction: lists, large type, a Home that ends (current)": "2431763595410139825"
   },
   "howItWorks": {
     "page": "56:2852",
@@ -236,19 +238,11 @@
       "Light": "32:1588"
     }
   },
-  "direction": "v4: designed covers (one flat colour per program and a large figure), one display voice, floating tabs, Community as the only place for talk, a built-in reader, nothing downloadable",
+  "direction": "v5, 11 December: quiet. Lists and large type in black, white, grey and one amber accent. Home ends. No cards and no cover colours.",
   "covers": {
     "paintStyles": {
-      "cover/01 ember": "#8A3B24",
-      "cover/02 deep water": "#123C4A",
-      "cover/03 aubergine": "#3A2A55",
-      "cover/04 moss": "#2E4630",
-      "cover/05 dawn": "#B56A4A",
-      "cover/06 night": "#1B2547",
-      "cover/07 clay": "#A8552E",
-      "cover/08 slate": "#5D6670",
-      "cover/09 sea glass": "#1F6B63",
-      "cover/10 plum": "#5B2440"
+      "cover/01 .. cover/10": "ink/800 (neutral)",
+      "tone/01 .. tone/10": "ink/800 (neutral)"
     },
     "programs": {
       "Sleep and winding down": "cover/03 aubergine",
@@ -261,7 +255,8 @@
       "Steady mornings": "cover/01 ember"
     },
     "figureRule": "session number, else the length of a single practice, else the day of a live session",
-    "figureLayer": "cover figure, in the Title card and Session row components"
+    "figureLayer": "cover figure, in the Title card and Session row components",
+    "status": "Superseded on 11 December. All cover/* and tone/* paint styles now resolve to ink/800, and the Title card, Poster card and Creator card components are no longer used on the Screens page."
   },
   "reader": {
     "Dark": "76:2719",
@@ -282,5 +277,23 @@
       "tabs",
       "fade into page"
     ]
+  },
+  "quiet": {
+    "home": {
+      "sections": [
+        "featured program (glass banner)",
+        "also tonight (timetable rows)",
+        "programs (large-type index)",
+        "the end"
+      ],
+      "height": 2012
+    },
+    "rows": "plain frames named 'row / <title>': figure (Sofia Sans Extra Condensed Bold 44), title, one line of detail, one small button",
+    "index": "plain frames named 'program / <title>': name at 72 in the condensed capitals; started programs in text/primary with the place in text/accent",
+    "creators": "plain frames named 'creator / <name>' on screen 05",
+    "sessionRow": "component 18:302: thumbnail hidden, number shown at 30 in the condensed face",
+    "bannerBackground": "color/bg/subtle",
+    "bannerDisc": "color/bg/inverse at 12%",
+    "videoSurface": "ink/800 in both themes"
   }
 }

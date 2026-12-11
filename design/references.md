@@ -18,6 +18,8 @@ Written on 10 December 2026, after the question "what part of this website looks
 
 What did not read as generated and was left alone: the wording (session titles, the verification notes, the moderation notes in Community, "education, not treatment", the crisis line in the footer), the license and verification table on the Creator page, Community, the check-in and the reader.
 
+**Update, 11 December.** The colour covers solved the gradients and made the screens loud: every card was a block of colour with a very large figure. The next request was for something unique, modern and fairly simple, so the cards went too. Sessions and programs are now lists and large type in black, white, grey and one amber accent, and Home ends after a short list. That also settles items 6, 8 and 9: the grid of identical creator cards is a list, Home is no longer row after row of cards, and the "what you'll learn" list is gone. [`README.md`](README.md) describes it under "The quiet direction".
+
 **The limit of all this.** Items 1 to 3 are placeholders for film. The designs cannot look like a place where real people teach until they show real people. The first photographs and footage of actual creators will change these screens more than any further design work. Until then the covers say plainly that they are covers.
 
 ## Dribbble

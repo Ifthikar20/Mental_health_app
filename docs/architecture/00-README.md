@@ -157,7 +157,7 @@ Two decisions made later on 10 December, and what they changed here:
 
 1. **Nothing can be downloaded.** File `08` is new. In file `01`, the single audio file for offline listening is gone (item 3 above no longer applies), the `materials` bucket holds reader pages in place of original documents, the `/m/*` path serves one page at a time to the reader, and DRM moved from "not in this design" to an open decision.
 2. **Talk lives only in Community.** Program and session pages have no discussion tab and no comment list. This changes the build order in the system design, not the media pipeline.
-3. **Covers are drawn, not photographed.** The designs now draw session and program covers in the browser from a colour and a large figure. The image counts and costs in file `01`, section 10, and in the tables above assume an image on every card, so they are an upper bound.
+3. **Fewer images.** As of 11 December the designs list sessions and programs as text. The image counts and costs in file `01`, section 10, and in the tables above assume an image on every card, so they are an upper bound.
 
 No price, traffic figure or capacity figure changed in v3, and `traffic_model.py` is unchanged.
 

@@ -11,10 +11,10 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 | Screen | What it is for |
 |---|---|
 | 01 Onboarding | The first visit, before the home screen |
-| 02 Home | The featured program behind glass, then rows of sessions and programs |
+| 02 Home | The featured program behind glass, a short list for tonight, and an index of programs in large type. Then it ends |
 | 03 Program | One program: a trailer at the top, then its sessions, materials and creator |
 | 04 Watch | The player, with audio-only, captions and the session list |
-| 05 Creators | Browse creators and follow them |
+| 05 Creators | A list of creators, with what each one helps with |
 | 06 Creator page | One creator: who they are, then programs, sessions, materials and live reminders |
 | 07 Community | Spaces and posts. The only place members talk |
 | 08 Check-in | The daily check-in |
@@ -31,7 +31,7 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 | 00 Start here | What the page is for, the three kinds of marker, and how to play the banner |
 | 01 Banner in motion | The Home banner as a frame of its own, in dark and in light. These are the frames to play |
 | 02 The glass, layer by layer | The same banner four times, with one more layer switched on each time |
-| 03 Home | A half-size copy of Home with a numbered marker on the banner loop, the banner still, the covers, the avatars and the progress row |
+| 03 Home | A half-size copy of Home with a numbered marker on the banner loop, the banner still, tonight's list and the program index |
 | 04 Watch | A half-size copy of Watch with the steps that follow pressing Play: permission, playlist, segments, progress, audio only, captions |
 | 05 From upload to screen | The flow from a creator's browser to a member's player, with the same step numbers as file `01` |
 | 06 100,000 streams in one hour | The three readings of that hour as bars against the limits AWS applies by default |
@@ -52,15 +52,34 @@ Colours are variables in a collection named `Color` with two modes, Dark and Lig
 
 Type is Instrument Sans for the interface, Sofia Sans Extra Condensed, bold and in capitals, for titles, covers and figures, and Literata for long reading in the reader.
 
-## What changed on 10 December, in order
+## What changed on 10 and 11 December, in order
 
 1. **The modern direction.** True black and clean white, condensed capital titles, a trailer-first Program page. Described under "The modern direction" below.
-2. **Talk lives in Community.** Next section.
-3. **Nothing is downloadable, and a reader is built in.** The two sections after that.
-4. **Floating tabs and a Creator page header with no hard edge.** After the reader.
-5. **Covers are designed, not photographed.** The largest visual change. It followed an audit of what read as generated, which is in [`references.md`](references.md).
+2. **Talk lives in Community.**
+3. **Nothing is downloadable, and a reader is built in.**
+4. **Floating tabs and a Creator page header with no hard edge.**
+5. **Covers are designed, not photographed.** Flat colour covers in place of gradient footage. It followed an audit of what read as generated, which is in [`references.md`](references.md).
+6. **The quiet direction, on 11 December.** The request was "unique, modern and fairly simple". The colour covers went, and so did the cards. This is the current state, and the next section describes it.
 
 Each step has a saved version in Figma's history. "Versions to restore", at the end, lists them.
+
+## The quiet direction
+
+One idea: the interface is lists and large type, in black, white, grey and one amber accent, and the Home screen ends.
+
+- **Home ends.** One banner, a short list headed "Also tonight", an index of programs, and the line "That is everything for tonight." A product that teaches people to scroll less should not be an endless feed. Home is 2,012 pixels tall, down from 2,766.
+- **Also tonight** is set like a timetable. Each row starts with one large condensed figure: a time ("7:00 PM"), a length ("2 MIN") or a verb ("READ"). Then a title, one line of detail and one button.
+- **Programs are an index in large type.** Each name is a line in the condensed capitals at 72. Programs the member has started are in the primary text colour, with where they are in amber ("Session 3 of 7 with Maya Okafor"). The rest are dimmer. The type is the picture, so nothing waits for artwork.
+- **Sessions are rows everywhere.** A condensed number, a title, a length. The colour blocks are gone from Program and Watch.
+- **Creators is a list.** A small avatar, the name and credential, what the creator helps with, followers, and Follow. Ten rows fit where two rows of cards did.
+- **The Creator page** lists programs in the same large type and the latest sessions as rows.
+- **Program has no side column.** The creator is named under the title, and the list of what you will learn is gone.
+- **One neutral tone** stands wherever film or a photograph will go: the player, the trailer and avatar discs use `ink/800` in both themes, as a video surface would. The banners sit on `color/bg/subtle`, so they follow the theme.
+- **One disc.** The only drawn shape is a pale disc behind the banner glass and in the trailer. It takes its colour from `color/bg/inverse` at 12% in the banners.
+
+The lists and index lines are plain frames, not components yet. Make them components before the next screens are added.
+
+What is still a placeholder: the player, the trailer and the banner are neutral frames where film will play.
 
 ## Talk lives in Community
 
@@ -138,7 +157,9 @@ A sketch, untested:
 
 CSS scroll-driven animations (`animation-timeline`) shipped in Chrome and Edge 115 and in Safari 26, and Firefox turned them on by default in version 159 on 27 October 2026. That is recent. A member on an older browser gets the sticky tabs, and a class set by an `IntersectionObserver` switches the navigation between its two states with no movement in between.
 
-## Covers are designed, not photographed
+## Covers are designed, not photographed (10 December, since replaced)
+
+This section describes the step before the quiet direction. It is kept as a record, and its Figma version can be restored. On 11 December the ten cover styles and the ten avatar tones were all set to one neutral tone and the cards that carried them were removed.
 
 The first designs used soft gradient scenes wherever the product would later show footage. They read as generated, and there is no real footage yet to put in their place. So covers no longer pretend to be photographs.
 
@@ -181,7 +202,7 @@ Earlier on 10 December the designs moved toward the look of current streaming pr
 | Glass | A purple tint | A neutral smoked tint |
 | Program page | Title over a glass banner | A trailer first: a large rounded video with pause, sound and full-screen controls, then the title, the creator and the synopsis beside one primary action, then tabs |
 
-The trailer in the designs is a flat poster frame: the program's colour, a pale disc and a darker band along the foot. It stands in for a real trailer, which would be filmed.
+The trailer in the designs is a neutral frame with one pale disc. It stands in for a real trailer, which would be filmed.
 
 A trailer that plays by itself is not free to deliver. Section 9 of [`docs/architecture/01-media-pipeline.md`](../docs/architecture/01-media-pipeline.md) has the arithmetic and the rules that keep it small.
 
@@ -191,8 +212,8 @@ The banners on Home and the Creator page play a video behind frosted glass. Bott
 
 | Layer | What it is |
 |---|---|
-| `Background video` | The moving picture. In Figma it is the program's flat cover colour, and in the product it is a short muted loop |
-| `Moving light` | One pale disc that drifts and fades behind the glass. It exists only in Figma, to stand in for motion in the footage |
+| `Background video` | The moving picture. In Figma it is a neutral tone, `color/bg/subtle`, and in the product it is a short muted loop |
+| `Moving light` | One pale disc that drifts and fades behind the glass, in `color/bg/inverse` at 12%. It exists only in Figma, to stand in for motion in the footage |
 | `Glass` | A tint over everything behind it, with a background blur of 36 and a little grain. The tint is the variable `color/bg/glass-pane`: `#08080A` at 50% in Dark, `#FAFAFB` at 70% in Light |
 | `Sheen` | A faint diagonal highlight, as light would fall across a pane |
 | `scrim` | A darkening behind the text. It is still in the file and switched off, because a flat field does not need it. Switch it on again when real footage goes in |
@@ -232,7 +253,7 @@ The glass banners on Home and the Creator page, in both themes, are animated wit
 - The disc in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
 - `Background video` still scales from 1.12 to 1.2 and slides 56 pixels and back. On a flat field that shows nothing. The keyframes are kept for the day footage goes in.
 - The first and last keyframes match, so the motion can loop.
-- The Program trailer has its own motion on the same timeline length: the disc rises a little and the band along the foot slides.
+- The Program trailer has its own motion on the same timeline length: the disc rises a little.
 
 To watch it, open the frame named `01 Banner in motion` on the "How it works" page, switch to Figma Motion, and press Play on the timeline or tap the spacebar. The canvas, and any screenshot of it, shows the resting frame. A timeline belongs to a top-level frame, so each screen that has a banner has its own, and so do boards 02 and 03.
 
@@ -260,7 +281,9 @@ Figma keeps each of these in the file's version history, under these names:
 | Modern direction: true black, condensed titles, trailer-first Program | The modern direction, with gradient footage, the Discussion tab and Download buttons |
 | Community only, built-in reader, floating tabs | Today's structural changes, still with gradient footage. Restore this one to get the footage look back |
 | Designed covers in place of footage | The cover system, before the session rows and the How it works page followed |
-| Designed covers, session figures, How it works brought in line | The current state, and the one to review |
+| Designed covers, session figures, How it works brought in line | The colour covers, complete |
+| Before the quiet direction (colour covers) | The same, saved on 11 December as a restore point |
+| Quiet direction: lists, large type, a Home that ends | The current state, and the one to review |
 
 ## Sources
 

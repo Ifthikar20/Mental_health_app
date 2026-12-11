@@ -272,7 +272,7 @@ Rules that keep it in hand: cap an autoplaying trailer at the 540p rendition, st
 
 Images follow the same rule as video. The creator's file is never served. The worker makes fixed versions from it, and CloudFront serves those from paths that never change.
 
-Since 10 December the designs draw session and program covers in the browser, from the program's colour and a large figure, so a card needs no image unless its creator uploads artwork. Avatars, banner stills and uploaded artwork still take the route below. The counts and costs in this section assume an image on every card, which makes them an upper bound.
+Since 11 December the designs list sessions and programs as text, so most of a page needs no image at all. Avatars, banner stills and any artwork a creator uploads still take the route below. The counts and costs in this section assume an image on every card, which makes them an upper bound.
 
 | Image | Shape | Widths made | Comes from |
 |---|---|---|---|
