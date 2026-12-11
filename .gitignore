@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+
+# the footage generator's full-size working frames; the small stills are kept
+design/footage/frame-*.png
+design/footage/frame-*.jpg
+design/footage/contact.png

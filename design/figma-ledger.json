@@ -1,0 +1,186 @@
+{
+  "file": {
+    "name": "GoodSolace web designs",
+    "key": "SO7l8VNGYAUqqKLxbvcmyc",
+    "url": "https://www.figma.com/design/SO7l8VNGYAUqqKLxbvcmyc"
+  },
+  "pages": {
+    "Screens": "0:1",
+    "Components": "2:2"
+  },
+  "screens": {
+    "Dark": {
+      "01 Onboarding": "7:150",
+      "02 Home": "20:72",
+      "03 Program": "23:323",
+      "04 Watch": "24:481",
+      "05 Creators": "25:726",
+      "06 Creator page": "25:1053",
+      "07 Community": "27:1120",
+      "08 Check-in": "27:1423",
+      "09 Live session": "27:1536",
+      "10 Write a post": "11:591"
+    },
+    "Light": {
+      "01 Onboarding": "32:1486",
+      "02 Home": "32:1503",
+      "03 Program": "32:1587",
+      "04 Watch": "32:1657",
+      "05 Creators": "32:1728",
+      "06 Creator page": "32:1785",
+      "07 Community": "32:1887",
+      "08 Check-in": "32:1946",
+      "09 Live session": "32:1980",
+      "10 Write a post": "32:2018"
+    }
+  },
+  "themes": {
+    "collection": "Color",
+    "modes": {
+      "Dark": "2:1",
+      "Light": "32:0"
+    },
+    "rows": {
+      "Dark": "y=0",
+      "Light": "y=3300"
+    }
+  },
+  "glassBanners": {
+    "layers": [
+      "Background video",
+      "Glass",
+      "Sheen",
+      "Glass edge",
+      "scrim/*",
+      "Top nav",
+      "content",
+      "Pause background"
+    ],
+    "frames": {
+      "Dark": {
+        "featured program": "20:73",
+        "program header": "23:324",
+        "creator banner": "25:1054"
+      },
+      "Light": {
+        "featured program": "32:1504",
+        "program header": "32:1588",
+        "creator banner": "32:1786"
+      }
+    },
+    "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #1B1440 @0.56, Light -> glass/day #F4F1FB @0.72",
+    "backgroundBlur": 72
+  },
+  "footage": {
+    "board": "37:2836",
+    "note": "44:2860",
+    "paintStyles": [
+      "art/01 ember dusk",
+      "art/02 deep water",
+      "art/03 violet hour",
+      "art/04 moss light",
+      "art/05 dawn",
+      "art/06 night field",
+      "art/07 clay sun",
+      "art/08 fog",
+      "art/09 sea glass",
+      "art/10 plum"
+    ]
+  },
+  "avatarTones": "paint styles tone/01..10 (solid), applied to 44 creator avatar nodes on the Screens page",
+  "components": {
+    "Wordmark": "3:61",
+    "Button": "3:76",
+    "Role badge": "3:91",
+    "Avatar": "3:98",
+    "Chip": "3:108",
+    "Option row": "3:118",
+    "Margin note": "4:10",
+    "Notice": "4:13",
+    "Text area": "4:26",
+    "Post": "4:27",
+    "Post menu": "4:53",
+    "Question": "4:87",
+    "Week strip": "4:88",
+    "Slider": "4:110",
+    "Top bar": "5:151",
+    "Top nav": "18:217",
+    "Tag": "18:224",
+    "Title card": "18:245",
+    "Poster card": "18:256",
+    "Creator card": "18:257",
+    "Session row": "18:302",
+    "Material row": "18:303",
+    "Tab": "18:327",
+    "Search field": "18:328",
+    "Player": "18:386",
+    "Space item": "27:1119"
+  },
+  "icons": {
+    "lock": "3:7",
+    "check": "3:10",
+    "shield-check": "3:14",
+    "play": "3:17",
+    "ellipsis": "3:22",
+    "arrow-left": "3:26",
+    "arrow-up": "3:30",
+    "x": "3:34",
+    "clock": "3:38",
+    "circle": "3:41",
+    "circle-check": "3:45",
+    "captions": "3:49",
+    "volume-2": "3:54",
+    "maximize": "3:60",
+    "search": "17:75",
+    "plus": "17:79",
+    "bell": "17:83",
+    "download": "17:88",
+    "file-text": "17:95",
+    "headphones": "17:98",
+    "chevron-right": "17:101",
+    "chevron-down": "17:104",
+    "info": "17:109",
+    "bookmark": "17:112",
+    "pause": "17:116",
+    "calendar": "17:122",
+    "users": "17:128",
+    "message-circle": "17:131",
+    "list": "17:139",
+    "badge-check": "17:143"
+  },
+  "variableCollections": {
+    "Primitives": "VariableCollectionId:2:3",
+    "Color": "VariableCollectionId:2:14",
+    "Space": "VariableCollectionId:2:33",
+    "Radius": "VariableCollectionId:2:48"
+  },
+  "fonts": [
+    "Instrument Sans",
+    "Instrument Serif"
+  ],
+  "textStyles": [
+    "display/large",
+    "display/medium",
+    "title/large",
+    "title/medium",
+    "body/large",
+    "body/medium",
+    "brand/wordmark",
+    "ui/body",
+    "ui/body-strong",
+    "ui/label",
+    "ui/small",
+    "ui/caption",
+    "ui/link",
+    "ui/link-small",
+    "art/lettering-hero",
+    "art/lettering-serif",
+    "art/lettering-sans",
+    "art/lettering-large"
+  ],
+  "savedVersions": {
+    "streaming direction": "2431515226546105389",
+    "light and dark": "2431522282779845013",
+    "glass banners and scene stills": "2431534870678182820"
+  }
+}
