@@ -259,6 +259,15 @@ The banners play a muted loop behind frosted glass. Because the glass hides all 
 
 The Figma file's "How it works" page shows this banner layer by layer.
 
+### The trailer on a program page
+
+The Program page in the designs opens with a trailer that starts by itself, muted. Unlike the banner loop it is real video at real quality, so it is encoded like any session (section 4). Two things differ:
+
+- **It is public.** A visitor who has not signed in must be able to watch it, so trailers are published under a path that needs no signed cookie, for example `/t/{program_id}/{rev}/`. Nothing that is not meant for everyone goes there.
+- **It costs real data.** A 72-second trailer at the model's average of 1.8 Mbps is about 16 MB. If each active member opens two program pages a day and lets the trailer run for 30 seconds, that is about 8 TB a month at 100,000 members and 81 TB at a million, an eighth again on top of session traffic. Those two inputs are my assumptions and are not in `traffic_model.py`.
+
+Rules that keep it in hand: cap an autoplaying trailer at the 540p rendition, start it only when it is on screen, stop it when it ends instead of looping, and show the still without playing for members on a data-saving connection or with reduced motion switched on. The cap matters most: 540p has a ceiling of 1.4 Mbps against 4.5 Mbps for 1080p, so a capped trailer should use well under the 1.8 Mbps assumed above.
+
 ## 10. Images
 
 Every screen in the designs is mostly images: a thumbnail on each session card, a poster on each program, an avatar on each creator, a still behind each banner. They follow the same rule as video. The creator's file is never served. The worker makes fixed versions from it, and CloudFront serves those from paths that never change.

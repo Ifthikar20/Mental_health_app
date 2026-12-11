@@ -12,7 +12,7 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 |---|---|
 | 01 Onboarding | The first visit, before the home screen |
 | 02 Home | The featured program behind glass, then rows of sessions and programs |
-| 03 Program | One program: its sessions, materials and creator |
+| 03 Program | One program: a trailer at the top, then its sessions, materials and creator |
 | 04 Watch | The player, with audio-only, captions and the session list |
 | 05 Creators | Browse creators and follow them |
 | 06 Creator page | One creator: banner, programs, live reminders |
@@ -49,17 +49,38 @@ Colours are variables in a collection named `Color` with two modes, Dark and Lig
 | `Space` | The spacing scale |
 | `Radius` | Corner radii |
 
-Type is Instrument Sans for the interface and Instrument Serif for display lines.
+Type is Instrument Sans for the interface and Sofia Sans Extra Condensed, bold and in capitals, for the large titles. Instrument Serif survives only as lettering on some program posters.
+
+## The modern direction
+
+On 10 December the designs moved toward the look of current streaming products. The reference was a program page on Mindvalley that you shared: a trailer playing at the top, a very large condensed title, one clear action, a line of counts, and tabs. Those are patterns that many services use, and the designs take the patterns. They do not take that page's typeface, colours, wording, layout measurements or imagery.
+
+| What changed | Before | Now |
+|---|---|---|
+| Dark theme | Navy backgrounds and navy-tinted greys | True black, with neutral greys for surfaces and borders |
+| Light theme | Blue-tinted whites and greys | Clean white, with neutral greys |
+| Primary button | Amber pill | A white pill on dark and a black pill on light. Amber stays as the accent for tags, progress and the active tab |
+| Large titles | Instrument Serif, italic | Sofia Sans Extra Condensed, bold, capitals |
+| Glass | A purple tint | A neutral smoked tint, so the footage gives the colour |
+| Program page | Title over a glass banner | A trailer first: a large rounded video with pause, sound and full-screen controls, then the title, the creator, the tags and the synopsis beside one primary action, then tabs |
+
+Because colours are variables and the titles share two text styles, most of this was a change to a handful of values, and every screen followed. The Program page was rebuilt by hand in both themes.
+
+The trailer in the designs is drawn with shapes (a sky, a sun, three ridges, mist), so it stays sharp at any size and can move. It stands in for a real trailer, which would be filmed.
+
+A trailer that plays by itself is not free to deliver. Section 9 of [`docs/architecture/01-media-pipeline.md`](../docs/architecture/01-media-pipeline.md) has the arithmetic and the rules that keep it small.
+
+To return to the earlier look, restore the Figma version named "How it works page, moving banners".
 
 ## The glass banner
 
-The banners on Home, Program and Creator page play a video behind frosted glass. The viewer can tell something is moving and cannot make out what. Bottom layer first:
+The banners on Home and the Creator page play a video behind frosted glass. The Program page had one too, and now opens with a clear trailer (see "The modern direction" below). The viewer can tell something is moving and cannot make out what. Bottom layer first:
 
 | Layer | What it is |
 |---|---|
 | `Background video` | The moving picture. In Figma it is an image fill that drifts and slowly grows, and in the product it is a short muted loop |
 | `Moving light` | Three large blurred shapes that drift and fade behind the glass. They exist only in Figma, to stand in for motion in the footage |
-| `Glass` | A tint over everything behind it, with a background blur of 72 and a little grain. The tint is the variable `color/bg/glass-pane`: `#1B1440` at 56% in Dark, `#F4F1FB` at 72% in Light |
+| `Glass` | A tint over everything behind it, with a background blur of 72 and a little grain. The tint is the variable `color/bg/glass-pane`: `#08080A` at 50% in Dark, `#FAFAFB` at 70% in Light |
 | `Sheen` | A faint diagonal highlight, as light would fall across a pane |
 | `Glass edge` | A one-pixel border |
 | `scrim` | A soft darkening behind the text. Dark theme only |
@@ -93,11 +114,12 @@ The script that goes with it sets the video's source and calls `play()` only aft
 
 ## How the banner moves in Figma
 
-The three glass banners, in both themes, are animated with Figma Motion keyframes on a ten-second timeline:
+The glass banners on Home and the Creator page, in both themes, are animated with Figma Motion keyframes on a ten-second timeline:
 
 - `Background video` scales from 1.12 to 1.2 and back, and slides 56 pixels to the left and back. The scale keeps its edges out of view while it slides.
 - Each shape in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
 - The first and last keyframes match, so the motion can loop.
+- The Program trailer has its own motion on the same timeline length: the sun rises a little, the three ridges slide at different speeds, and the mist drifts.
 
 To watch it, open the frame named `01 Banner in motion` on the "How it works" page, switch to Figma Motion, and press Play on the timeline or tap the spacebar. The canvas, and any screenshot of it, shows the resting frame. A timeline belongs to a top-level frame, so each screen that has a banner has its own, and so do boards 02 and 03.
 
@@ -115,7 +137,7 @@ The pictures in the designs are not photographs. `footage/gen.py` draws ten slow
 |---|---|
 | `still-01-ember-dusk.jpg` | Home banner, session and program cards |
 | `still-02-deep-water.jpg` | Session and program cards |
-| `still-03-violet-hour.jpg` | Program banner, cards |
+| `still-03-violet-hour.jpg` | Cards |
 | `still-04-moss-light.jpg` | Cards |
 | `still-05-dawn.jpg` | Cards |
 | `still-06-night-field.jpg` | Cards |

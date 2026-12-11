@@ -81,6 +81,10 @@ def figma_section(ledger):
     out += ["", "### Glass banners (the video behind the glass)", "", "| Banner | Dark | Light |", "|---|---|---|"]
     for name in banners["Dark"]:
         out.append(f"| {name} | [open]({figma(ledger, banners['Dark'][name])}) | [open]({figma(ledger, banners['Light'][name])}) |")
+    trailer = ledger.get("programTrailer")
+    if trailer:
+        out += ["", f"The Program page opens with a trailer in place of a glass banner: "
+                    f"[dark]({figma(ledger, trailer['Dark'])}), [light]({figma(ledger, trailer['Light'])})."]
     how = ledger.get("howItWorks")
     if how:
         out += ["", "### How it works (the page that points at every video and image)", ""]

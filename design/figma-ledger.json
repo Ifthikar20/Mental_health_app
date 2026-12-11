@@ -61,16 +61,14 @@
     "frames": {
       "Dark": {
         "featured program": "20:73",
-        "program header": "23:324",
         "creator banner": "25:1054"
       },
       "Light": {
         "featured program": "32:1504",
-        "program header": "32:1588",
         "creator banner": "32:1786"
       }
     },
-    "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #1B1440 @0.56, Light -> glass/day #F4F1FB @0.72",
+    "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #08080A @0.50, Light -> glass/day #FAFAFB @0.70",
     "backgroundBlur": 72
   },
   "footage": {
@@ -158,7 +156,8 @@
   },
   "fonts": [
     "Instrument Sans",
-    "Instrument Serif"
+    "Instrument Serif",
+    "Sofia Sans Extra Condensed"
   ],
   "textStyles": [
     "display/large",
@@ -184,7 +183,8 @@
     "streaming direction": "2431515226546105389",
     "light and dark": "2431522282779845013",
     "glass banners and scene stills": "2431534870678182820",
-    "how it works and moving banners": "2431558729202891028"
+    "how it works and moving banners": "2431558729202891028",
+    "modern direction": "2431569789278067190"
   },
   "howItWorks": {
     "page": "56:2852",
@@ -209,8 +209,6 @@
     "banners": [
       "20:73",
       "32:1504",
-      "23:324",
-      "32:1588",
       "25:1054",
       "32:1786"
     ],
@@ -225,6 +223,19 @@
       "56:2980",
       "56:3072",
       "57:2993"
+    ],
+    "trailers": [
+      "66:2852",
+      "66:2932"
     ]
-  }
+  },
+  "programTrailer": {
+    "Dark": "66:2852",
+    "Light": "66:2932",
+    "headers": {
+      "Dark": "23:324",
+      "Light": "32:1588"
+    }
+  },
+  "direction": "v3 modern: neutral true black and clean white, condensed capital titles, inverse pill buttons, trailer-first Program page"
 }
