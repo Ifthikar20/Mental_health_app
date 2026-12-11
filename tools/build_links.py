@@ -57,9 +57,8 @@ DOCS = [
 ]
 
 
-def figma(ledger, node=None, proto=False):
-    kind = "proto" if proto else "design"
-    url = f"https://www.figma.com/{kind}/{ledger['file']['key']}/GoodSolace-web-designs"
+def figma(ledger, node=None):
+    url = f"https://www.figma.com/design/{ledger['file']['key']}/GoodSolace-web-designs"
     return url + (f"?node-id={node.replace(':', '-')}" if node else "")
 
 
@@ -79,12 +78,10 @@ def figma_section(ledger):
         out.append(f"| {name} | [open]({figma(ledger, banners['Dark'][name])}) | [open]({figma(ledger, banners['Light'][name])}) |")
     how = ledger.get("howItWorks")
     if how:
-        out += ["", "### How it works (the annotated page)", ""]
+        out += ["", "### How it works (the page that points at every video and image)", ""]
         out.append(f"- [Page: How it works]({figma(ledger, how['page'])})")
         for name, node in how.get("boards", {}).items():
             out.append(f"- [{name}]({figma(ledger, node)})")
-        for name, node in how.get("present", {}).items():
-            out.append(f"- [{name}, in Present view]({figma(ledger, node, proto=True)}) (moving backgrounds only play in Present view)")
     out += ["", "### Building blocks", "",
             f"- [Stand-in footage board]({figma(ledger, ledger['footage']['board'])}) and [the note beside it]({figma(ledger, ledger['footage']['note'])})"]
     for name in ("Player", "Top nav", "Title card", "Poster card", "Creator card", "Button", "Avatar"):

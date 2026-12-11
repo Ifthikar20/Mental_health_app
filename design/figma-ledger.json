@@ -6,7 +6,8 @@
   },
   "pages": {
     "Screens": "0:1",
-    "Components": "2:2"
+    "Components": "2:2",
+    "How it works": "56:2852"
   },
   "screens": {
     "Dark": {
@@ -48,6 +49,7 @@
   "glassBanners": {
     "layers": [
       "Background video",
+      "Moving light",
       "Glass",
       "Sheen",
       "Glass edge",
@@ -181,6 +183,48 @@
   "savedVersions": {
     "streaming direction": "2431515226546105389",
     "light and dark": "2431522282779845013",
-    "glass banners and scene stills": "2431534870678182820"
+    "glass banners and scene stills": "2431534870678182820",
+    "how it works and moving banners": "2431558729202891028"
+  },
+  "howItWorks": {
+    "page": "56:2852",
+    "boards": {
+      "00 Start here": "56:2853",
+      "01 Banner in motion, dark (a playable frame)": "56:2888",
+      "01 Banner in motion, light (a playable frame)": "56:2980",
+      "02 The glass, layer by layer": "56:3072",
+      "03 Home: what is video and what is an image": "57:2993",
+      "04 Watch: what happens when you press Play": "57:3303",
+      "05 From a creator's upload to a member's screen": "58:3462",
+      "06 100,000 streams in one hour": "58:3521",
+      "07 Links": "58:3551"
+    }
+  },
+  "motion": {
+    "seconds": 10,
+    "animatedLayers": [
+      "Background video",
+      "Moving light"
+    ],
+    "banners": [
+      "20:73",
+      "32:1504",
+      "23:324",
+      "32:1588",
+      "25:1054",
+      "32:1786"
+    ],
+    "framesThatOwnATimeline": [
+      "20:72",
+      "32:1503",
+      "23:323",
+      "32:1587",
+      "25:1053",
+      "32:1785",
+      "56:2888",
+      "56:2980",
+      "56:3072",
+      "57:2993"
+    ]
   }
 }

@@ -23,6 +23,21 @@ The designs live in Figma: [GoodSolace web designs](https://www.figma.com/design
 
 **Page "Components".** The colour, spacing and radius variables, the text styles, the components the screens are made of, and the stand-in footage board.
 
+**Page "How it works".** A map of the design that points at every video and image and says where it comes from. It is not part of the product.
+
+| Board | What it shows |
+|---|---|
+| 00 Start here | What the page is for, the three kinds of marker, and how to play the banner |
+| 01 Banner in motion | The Home banner as a frame of its own, in dark and in light. These are the frames to play |
+| 02 The glass, layer by layer | The same banner four times, with one more layer switched on each time |
+| 03 Home | A half-size copy of Home with a numbered marker on the banner loop, the banner still, the thumbnails, the posters, the avatars and the progress row |
+| 04 Watch | A half-size copy of Watch with the steps that follow pressing Play: permission, playlist, segments, progress, audio only, captions |
+| 05 From upload to screen | The flow from a creator's browser to a member's player, with the same step numbers as file `01` |
+| 06 100,000 streams in one hour | The three readings of that hour as bars against the limits AWS applies by default |
+| 07 Links | Links into this repository |
+
+Markers are amber for a video or audio stream, teal for an image, and white for a call to your own servers.
+
 ## Two themes from one set of screens
 
 Colours are variables in a collection named `Color` with two modes, Dark and Light. Fills and strokes on the screens are bound to those variables. The Light row is the same set of frames with the mode switched, so nothing is drawn twice: change a variable and both rows follow.
@@ -42,7 +57,8 @@ The banners on Home, Program and Creator page play a video behind frosted glass.
 
 | Layer | What it is |
 |---|---|
-| `Background video` | The moving picture. In Figma it is an image fill, and in the product it is a short muted loop |
+| `Background video` | The moving picture. In Figma it is an image fill that drifts and slowly grows, and in the product it is a short muted loop |
+| `Moving light` | Three large blurred shapes that drift and fade behind the glass. They exist only in Figma, to stand in for motion in the footage |
 | `Glass` | A tint over everything behind it, with a background blur of 72 and a little grain. The tint is the variable `color/bg/glass-pane`: `#1B1440` at 56% in Dark, `#F4F1FB` at 72% in Light |
 | `Sheen` | A faint diagonal highlight, as light would fall across a pane |
 | `Glass edge` | A one-pixel border |
@@ -74,6 +90,22 @@ In the product the blur is baked into the loop when it is encoded, so the browse
 ```
 
 The script that goes with it sets the video's source and calls `play()` only after the page is usable, and pauses it when the tab is hidden, when the banner leaves the screen, and when the member presses the button.
+
+## How the banner moves in Figma
+
+The three glass banners, in both themes, are animated with Figma Motion keyframes on a ten-second timeline:
+
+- `Background video` scales from 1.12 to 1.2 and back, and slides 56 pixels to the left and back. The scale keeps its edges out of view while it slides.
+- Each shape in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
+- The first and last keyframes match, so the motion can loop.
+
+To watch it, open the frame named `01 Banner in motion` on the "How it works" page, switch to Figma Motion, and press Play on the timeline or tap the spacebar. The canvas, and any screenshot of it, shows the resting frame. A timeline belongs to a top-level frame, so each screen that has a banner has its own, and so do boards 02 and 03.
+
+What was checked and what was not:
+
+- The keyframes were read back from the file after they were written, and every timeline reports ten seconds.
+- Figma rendered a ten-second MP4 of the dark banner from those keyframes without an error.
+- Nobody has watched that render or the timeline yet. The environment that built the file could not download from Figma's file host, and Figma's scripting interface there does not export animated frames. Treat the motion as unreviewed until you have pressed Play.
 
 ## Stand-in footage
 
