@@ -16,10 +16,11 @@ As of 10 December 2026 there is **no application code** in this repository. Noth
 | [`docs/architecture/`](docs/architecture/00-README.md) | Streaming at scale. How video, audio and images are stored, encoded and delivered, one file per audience size (1,000, 10,000, 100,000 and 1,000,000 members), and a design for 100,000 streams in one hour. Start with `00-README.md` |
 | [`docs/architecture/08-no-downloads-and-the-reader.md`](docs/architecture/08-no-downloads-and-the-reader.md) | What "nothing can be downloaded" takes: the reader built into the app, the DRM decision, and how far each protection really goes |
 | [`docs/architecture/traffic_model.py`](docs/architecture/traffic_model.py) | The calculator behind every figure in those files |
-| [`design/`](design/README.md) | How the Figma file is organised, the cover system, the reader, the Creator page header and how it should behave on scroll, and how the glass banner is built |
+| [`design/`](design/README.md) | How the Figma file is organised, the layout, the colour system, the reader, the Creator page header and how it should behave on scroll, and how the glass banner is built |
 | [`design/references.md`](design/references.md) | Which parts of the designs read as generated and what was changed, with the Dribbble shots that were looked at |
 | [`LINKS.md`](LINKS.md) | Every link in one place: the Figma file and each screen in it, the documents here, and every external source the documents cite |
 | [`tools/build_links.py`](tools/build_links.py) | Rebuilds `LINKS.md` from the documents and the Figma ledger |
+| [`tools/contrast_check.py`](tools/contrast_check.py) | Checks the colours in the designs for contrast, and the path of the banner's moving disc against the text on it |
 
 ## The design in eight lines
 
@@ -28,7 +29,7 @@ As of 10 December 2026 there is **no application code** in this repository. Noth
 3. **Start on a managed video service, and move to your own pipeline around 10,000 members.** The pipeline is S3, MediaConvert, CloudFront with signed cookies, and Amazon IVS for live sessions.
 4. **Audio is close to free to deliver**, so every video session is also offered as audio.
 5. **What a member watches is health information.** Playback history, check-ins and journals are readable by that member only.
-6. **Two themes, one set of screens.** The designs are drawn once and shown in dark and light through colour variables.
+6. **Two themes, one set of screens, one colour per program.** The designs are drawn once and shown in dark and light through colour variables. A program's name and its numbers wear its colour, and amber marks where the member is.
 7. **Nothing can be downloaded.** Sessions play in the app, and worksheets and books open in a reader built into it. No download exists and no complete file reaches the device. A screenshot cannot be stopped everywhere, and the documents say so.
 8. **Talk lives in Community.** Program and session pages carry no comments.
 
@@ -48,6 +49,15 @@ python3 docs/architecture/traffic_model.py --json     # the same numbers as JSON
 ```
 
 It needs Python 3.9 or later and nothing else. Change the assumptions at the top of the file and run it again to get your own tables.
+
+## Checking the colours
+
+```
+python3 tools/contrast_check.py          # a summary, and any pair below its bar
+python3 tools/contrast_check.py --all    # every pair
+```
+
+It holds the colour values as they stood in the Figma file on 13 December 2026. If a variable changes there, change it in the script and run it again.
 
 ## Discussed, and not yet written down here
 

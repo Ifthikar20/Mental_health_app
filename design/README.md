@@ -52,34 +52,154 @@ Colours are variables in a collection named `Color` with two modes, Dark and Lig
 
 Type is Instrument Sans for the interface, Sofia Sans Extra Condensed, bold and in capitals, for titles, covers and figures, and Literata for long reading in the reader.
 
-## What changed on 10 and 11 December, in order
+## What changed between 10 and 13 December, in order
 
 1. **The modern direction.** True black and clean white, condensed capital titles, a trailer-first Program page. Described under "The modern direction" below.
 2. **Talk lives in Community.**
 3. **Nothing is downloadable, and a reader is built in.**
 4. **Floating tabs and a Creator page header with no hard edge.**
 5. **Covers are designed, not photographed.** Flat colour covers in place of gradient footage. It followed an audit of what read as generated, which is in [`references.md`](references.md).
-6. **The quiet direction, on 11 December.** The request was "unique, modern and fairly simple". The colour covers went, and so did the cards. This is the current state, and the next section describes it.
+6. **The quiet direction, on 11 December.** The request was "unique, modern and fairly simple". The colour covers went, and so did the cards. The layout it set is still the current one, and the next section describes it.
+7. **Cozy colour, on 13 December.** The request was to add some colour, in cozy tones. The layout did not change. The greys turned warm, each program got a colour, and the banners and video surfaces took one. "Cozy colour", below, describes it.
 
 Each step has a saved version in Figma's history. "Versions to restore", at the end, lists them.
 
 ## The quiet direction
 
-One idea: the interface is lists and large type, in black, white, grey and one amber accent, and the Home screen ends.
+One idea: the interface is lists and large type, and the Home screen ends. It was first drawn in black, white, grey and one amber accent. Colour came two days later and is described in the next section. The layout below is unchanged.
 
 - **Home ends.** One banner, a short list headed "Also tonight", an index of programs, and the line "That is everything for tonight." A product that teaches people to scroll less should not be an endless feed. Home is 2,012 pixels tall, down from 2,766.
 - **Also tonight** is set like a timetable. Each row starts with one large condensed figure: a time ("7:00 PM"), a length ("2 MIN") or a verb ("READ"). Then a title, one line of detail and one button.
-- **Programs are an index in large type.** Each name is a line in the condensed capitals at 72. Programs the member has started are in the primary text colour, with where they are in amber ("Session 3 of 7 with Maya Okafor"). The rest are dimmer. The type is the picture, so nothing waits for artwork.
+- **Programs are an index in large type.** Each name is a line in the condensed capitals at 72, in its program's colour. Programs the member has started show where they are in amber ("Session 3 of 7 with Maya Okafor"). The type is the picture, so nothing waits for artwork.
 - **Sessions are rows everywhere.** A condensed number, a title, a length. The colour blocks are gone from Program and Watch.
 - **Creators is a list.** A small avatar, the name and credential, what the creator helps with, followers, and Follow. Ten rows fit where two rows of cards did.
 - **The Creator page** lists programs in the same large type and the latest sessions as rows.
 - **Program has no side column.** The creator is named under the title, and the list of what you will learn is gone.
-- **One neutral tone** stands wherever film or a photograph will go: the player, the trailer and avatar discs use `ink/800` in both themes, as a video surface would. The banners sit on `color/bg/subtle`, so they follow the theme.
-- **One disc.** The only drawn shape is a pale disc behind the banner glass and in the trailer. It takes its colour from `color/bg/inverse` at 12% in the banners.
+- **A flat tone** stands wherever film or a photograph will go. On 11 December that was one neutral grey. Since 13 December the player and the trailer are deep plum, the banners sit on a wash of the featured program's colour, and avatar discs carry one of ten warm tones.
+- **One disc.** The only drawn shape is a disc behind the banner glass and in the trailer. Since 13 December it is lamp amber.
 
 The lists and index lines are plain frames, not components yet. Make them components before the next screens are added.
 
-What is still a placeholder: the player, the trailer and the banner are neutral frames where film will play.
+What is still a placeholder: the player, the trailer and the banner are flat colour where film will play.
+
+## Cozy colour
+
+Added on 13 December. The request was to add some colour, in cozy tones. The layout is the quiet direction's, unchanged. Three things changed: the greys, the programs, and the surfaces that stand in for film.
+
+### The greys are warm
+
+Every neutral now leans toward brown. The dark page is an espresso black and the light page is warm paper.
+
+| Role | Dark | Light |
+|---|---|---|
+| `color/bg/page` | `#14110E` | `#FCF9F3` |
+| `color/bg/surface` | `#1D1915` | `#F6F0E7` |
+| `color/bg/subtle` | `#27221D` | `#EEE6DA` |
+| `color/border/default` | `#362F29` | `#E0D6C8` |
+| `color/border/control` | `#766B60` | `#8A7F74` |
+| `color/text/primary` | `#F7F2EA` | `#14110E` |
+| `color/text/reading` | `#DAD2C8` | `#27221D` |
+| `color/text/secondary` | `#BDB3A8` | `#5A5048` |
+| `color/text/tertiary` | `#948A80` | `#6E645A` |
+| `color/text/accent`, `color/icon/accent`, `color/border/accent` | `#F5B94E` | `#8F5C09` |
+| `color/bg/action` | `#F5B94E` | `#F5B94E` |
+
+For the neutrals, only the values of the primitives changed. No role was renamed and no layer was pointed somewhere new, so both themes followed by themselves. One role did change: `color/border/accent` was the bright amber in both themes, and in Light it is now the dark gold, so an accent outline shows on paper.
+
+### Each program has a colour
+
+Eight variables, `color/program/*`, each with a tint for the dark page and a deeper shade for paper.
+
+| Variable | Dark | Light | The program that wears it in the designs |
+|---|---|---|---|
+| `color/program/plum` | `#D4A9CC` | `#7B4A74` | Sleep and winding down |
+| `color/program/sage` | `#A8C3A0` | `#4B6E48` | Steady under pressure |
+| `color/program/dusk` | `#9FB7D4` | `#3F5F86` | The quiet hour |
+| `color/program/terracotta` | `#E8A47E` | `#9E502C` | Scrolling less |
+| `color/program/rose` | `#E8A6A1` | `#A04E50` | Soft mornings |
+| `color/program/spruce` | `#8FC2B6` | `#2D6C62` | Boundaries at work |
+| `color/program/caramel` | `#D9B07A` | `#80592A` | The worry loop |
+| `color/program/olive` | `#BFBC7E` | `#66631F` | Steady mornings |
+
+The rule is that **colour belongs to a program**. A program's name is set in its colour, and so is anything that is part of the program:
+
+- **Home.** The names in the index, and the large figure on each row of "Also tonight" that comes from a program: the live session, the short practice, the chapter of the book.
+- **Program.** The title and the session numbers.
+- **Watch.** The link back to the program, the heading of the session list, and the session numbers.
+- **Creators.** The figures under "New from creators you follow".
+- **Creator page.** The program names, and the figures of sessions that belong to a program.
+- **Community.** The name of the space, and a dot beside each space in the side list.
+- **Write a post.** The space named in "Posting in Sleep and winding down".
+- **Reader.** The chapter heading. The book belongs to Sleep and winding down.
+
+What belongs to no program stays in ink: the two single sessions on the Creator page, and the check-in on Home.
+
+Three places where the designs stretch the rule, so that nobody builds from a false reading:
+
+- The short practice on Home and the rows on Creators are coloured as part of their creator's program, and the words on those rows do not name the program.
+- A creator's space in Community takes the colour of that creator's program.
+- A creator's avatar disc matches the colour of their program. That is a choice made for these designs, and it ends when the creator uploads a photograph.
+
+### Amber is the member's own
+
+The amber accent (`lamp/500`) marks where the member is and what they chose: progress bars, the session that is playing, "Session 3 of 7", the tick and the outline on a chosen option in onboarding, the days checked in on the week strip, and the filled part of the stress slider. It is still the brand dot and the "New" and "Live" tags. The chips on Check-in and Creators are unchanged: a selected chip is filled in the primary text colour.
+
+### The surfaces that stand in for film
+
+- **Banners.** `Background video` is `color/program/plum-wash`, a wash of the featured program's colour: `#4A3052` in Dark and `#D9BFD6` in Light. The disc behind the glass is `color/bg/action` with the layer at 75%.
+- **The Creator page banner** has a smaller disc, 280 across, in the clear space between the navigation and the card. Until 13 December a larger one sat under the navigation links, which did no harm while it was pale. In amber it lowered the contrast of "Live" and "Community" in the dark theme.
+- **The player and the trailer** use the paint style `cover/03 plum`. The trailer's disc is `lamp/500` with the layer at 80%.
+- **Avatars** use the `tone/*` paint styles, with initials in `color/text/on-art`.
+
+The paint styles are plain colours, the same in both themes, as a video surface or a photograph would be.
+
+| Name | `tone/*`, for avatar discs | `cover/*`, for video surfaces |
+|---|---|---|
+| 01 brick | `#8E4638` | `#3F221C` |
+| 02 sage | `#4B6E48` | `#26382A` |
+| 03 plum | `#7B4A74` | `#3B2A40` |
+| 04 olive | `#66631F` | `#33321A` |
+| 05 rose | `#A04E50` | `#4A2628` |
+| 06 dusk | `#3F5F86` | `#243449` |
+| 07 spruce | `#2D6C62` | `#1D3B37` |
+| 08 heather | `#6C6690` | `#2C2A3A` |
+| 09 terracotta | `#A3532E` | `#4A2A1C` |
+| 10 caramel | `#80592A` | `#40301C` |
+
+Only `cover/03 plum` is used on the screens. The other nine are there for the day each program's player takes its own colour.
+
+### What was checked
+
+- **Contrast.** [`tools/contrast_check.py`](../tools/contrast_check.py) holds every colour above and checks 124 pairs against the WCAG bars: 4.5 to 1 for text, 3 to 1 for the edge of a control and for a dot or icon that carries a state. All 124 are at or above the bar. The closest are `color/border/control` on `color/bg/subtle` in Dark (3.03 against 3), primary text over the banner disc at its brightest (4.54 against 4.5), and the amber text and the rose program colour on `color/bg/subtle` in Light (4.58 and 4.59 against 4.5). The script prints the rest. Five values were moved to get there: `ink/500`, `slate/400`, `slate/500`, `lamp/700` and the Light value of `color/program/terracotta`. Four of the five pairings were already a little under the bar in the black and white palette.
+- **The disc and the text.** The same script takes the measured position of every small line of text that sits straight on the glass of the two banners, and of the text in the Creator page card, 19 boxes in all, and checks each against the disc along its whole path. The closest the disc's edge comes to any of them is 48 pixels, and the glass blurs by 36. Small secondary text over the amber disc in the dark theme would be about 2.5 to 1, which is why the disc is kept away from it.
+- **Stored colours.** Every fill and stroke tied to a variable was compared with the value the variable gives it: 3,956 of them across the three pages. None was off.
+- **By eye.** All 22 screens and all nine boards were rendered and looked at after the colour changes. The two Creator page banners and board 03 were rendered again after the last edits to them.
+
+What was not checked: anything in motion (see "How the banner moves in Figma"), and how the colours look on a real screen. They were judged from renders.
+
+### What is set by hand
+
+- **The banner fades.** The four `fade into page` gradients on the Screens page, and the one on board 03, hold their theme's page colour as a plain value. If `color/bg/page` changes, change them too.
+- **The paint styles** above are plain colours.
+- **Softening is done on the layer.** Where a disc is softer than its variable, the layer's opacity carries it. An opacity set on a fill that is tied to a variable did not survive Figma's scripting interface in this file, so do not rely on one.
+
+### For the build
+
+A program record needs one more field: the name of its colour, one of the eight. The page reads the value for the current theme from that name.
+
+```css
+:root                 { --program-plum: #7B4A74; --program-sage: #4B6E48; /* and the other six */ }
+[data-theme="dark"]   { --program-plum: #D4A9CC; --program-sage: #A8C3A0; }
+
+[data-program="plum"] { --program: var(--program-plum); }
+[data-program="sage"] { --program: var(--program-sage); }
+
+.program-name, .session-number { color: var(--program); }
+```
+
+Two things are not decided. Who picks a program's colour: the creator from the eight, or whoever reviews the program. And what happens past eight programs: the Home index shows six at a time, and a catalogue of 24 will repeat colours, which is fine until two programs with the same colour sit next to each other.
+
+To go back to black and white, restore the version named "Before cozy colour (quiet black and white)".
 
 ## Talk lives in Community
 
@@ -95,11 +215,11 @@ What the rule takes behind the screen, and where it stops, is in [`docs/architec
 
 Screen 11. It takes the whole window, with no site navigation, so nothing competes with the page.
 
-- **The page.** A two-page spread at desktop width, each column 520 pixels wide, set in Literata at 19 on 31. A chapter opens with its number and its title in the condensed capitals.
+- **The page.** A two-page spread at desktop width, each column 520 pixels wide, set in Literata at 19 on 31. A chapter opens with its number and its title in the condensed capitals, in the colour of the program the book belongs to.
 - **Controls float.** Back to the program at the top left. The book's title and author in the middle. Contents, text settings ("Aa"), search and bookmark at the top right. Previous and next at the edges. Progress at the foot, as the share read and the time left in the chapter.
 - **A highlight** is shown in the accent colour, underlined.
 - **Two quiet lines at the foot.** "Read here only. This book cannot be downloaded or printed." on the left, and the member mark, "Open on Sam K.'s account", on the right. File `08` explains the mark.
-- **One new variable.** `color/text/reading` is `mist/200` (`#D4D4DA`) in Dark and `ink/800` in Light. Pure white on true black is tiring over a long page, and this is softer while staying well above the contrast a reader needs.
+- **One new variable.** `color/text/reading` is `mist/200` (`#DAD2C8`) in Dark and `ink/800` (`#27221D`) in Light. Full-strength text is tiring over a long page, and this is softer while staying well above the contrast a reader needs: 12.6 to 1 in Dark and 15.0 to 1 in Light.
 - **Three new text styles.** `reader/body`, `reader/body-italic` and `reader/chapter`.
 
 The book in the design is invented: "A quieter evening", by the invented creator Maya Okafor. The words on the page were written for the design.
@@ -159,7 +279,7 @@ CSS scroll-driven animations (`animation-timeline`) shipped in Chrome and Edge 1
 
 ## Covers are designed, not photographed (10 December, since replaced)
 
-This section describes the step before the quiet direction. It is kept as a record, and its Figma version can be restored. On 11 December the ten cover styles and the ten avatar tones were all set to one neutral tone and the cards that carried them were removed.
+This section describes the step before the quiet direction. It is kept as a record, and its Figma version can be restored. On 11 December the ten cover styles and the ten avatar tones were all set to one neutral tone and the cards that carried them were removed. On 13 December the styles took colour again, under new names and with different values, and the cards stayed out. "Cozy colour", above, has the current values.
 
 The first designs used soft gradient scenes wherever the product would later show footage. They read as generated, and there is no real footage yet to put in their place. So covers no longer pretend to be photographs.
 
@@ -193,7 +313,7 @@ What this does not solve: the player, the trailer and the banner are where film 
 
 Earlier on 10 December the designs moved toward the look of current streaming products. The reference was a program page on Mindvalley that you shared: a trailer playing at the top, a very large condensed title, one clear action, a line of counts, and tabs. Those are patterns that many services use, and the designs take the patterns. They do not take that page's typeface, colours, wording, layout measurements or imagery.
 
-| What changed | Before | Now |
+| What changed | Before | On 10 December |
 |---|---|---|
 | Dark theme | Navy backgrounds and navy-tinted greys | True black, with neutral greys for surfaces and borders |
 | Light theme | Blue-tinted whites and greys | Clean white, with neutral greys |
@@ -202,7 +322,7 @@ Earlier on 10 December the designs moved toward the look of current streaming pr
 | Glass | A purple tint | A neutral smoked tint |
 | Program page | Title over a glass banner | A trailer first: a large rounded video with pause, sound and full-screen controls, then the title, the creator and the synopsis beside one primary action, then tabs |
 
-The trailer in the designs is a neutral frame with one pale disc. It stands in for a real trailer, which would be filmed.
+Since 13 December the black and the white are warm, and the glass tint with them. "Cozy colour", above, has the current values. The trailer in the designs is a deep plum frame with one amber disc. It stands in for a real trailer, which would be filmed.
 
 A trailer that plays by itself is not free to deliver. Section 9 of [`docs/architecture/01-media-pipeline.md`](../docs/architecture/01-media-pipeline.md) has the arithmetic and the rules that keep it small.
 
@@ -212,12 +332,12 @@ The banners on Home and the Creator page play a video behind frosted glass. Bott
 
 | Layer | What it is |
 |---|---|
-| `Background video` | The moving picture. In Figma it is a neutral tone, `color/bg/subtle`, and in the product it is a short muted loop |
-| `Moving light` | One pale disc that drifts and fades behind the glass, in `color/bg/inverse` at 12%. It exists only in Figma, to stand in for motion in the footage |
-| `Glass` | A tint over everything behind it, with a background blur of 36 and a little grain. The tint is the variable `color/bg/glass-pane`: `#08080A` at 50% in Dark, `#FAFAFB` at 70% in Light |
+| `Background video` | The moving picture. In Figma it is a wash of the featured program's colour, `color/program/plum-wash`, and in the product it is a short muted loop |
+| `Moving light` | One amber disc that drifts and fades behind the glass, in `color/bg/action` with the layer at 75%. It exists only in Figma, to stand in for motion in the footage |
+| `Glass` | A tint over everything behind it, with a background blur of 36 and a little grain. The tint is the variable `color/bg/glass-pane`: `#0D0A08` at 50% in Dark, `#FCF8F2` at 55% in Light |
 | `Sheen` | A faint diagonal highlight, as light would fall across a pane |
 | `scrim` | A darkening behind the text. It is still in the file and switched off, because a flat field does not need it. Switch it on again when real footage goes in |
-| `fade into page` | The foot of the banner fades into the page colour, so there is no edge |
+| `fade into page` | The foot of the banner fades into the page colour, so there is no edge. The colour is a plain value for each theme, not a variable |
 | `Top nav` and the content | Navigation, title, description, buttons |
 | `Pause background` | A small button that stops the motion. It is always there |
 
@@ -250,7 +370,7 @@ The script that goes with it sets the video's source and calls `play()` only aft
 
 The glass banners on Home and the Creator page, in both themes, are animated with Figma Motion keyframes on a ten-second timeline:
 
-- The disc in `Moving light` travels a few hundred pixels and returns, while its opacity falls and rises.
+- The disc in `Moving light` drifts and returns, while its opacity falls to 34% and rises to 90%. On Home it moves 48 pixels left and 36 down, and on the Creator page 16 left and 14 down. Until 13 December it travelled 260 left and 70 down. That was harmless for a pale disc. An amber one on that path passed behind "Community" in the navigation and behind the description, so the path was shortened.
 - `Background video` still scales from 1.12 to 1.2 and slides 56 pixels and back. On a flat field that shows nothing. The keyframes are kept for the day footage goes in.
 - The first and last keyframes match, so the motion can loop.
 - The Program trailer has its own motion on the same timeline length: the disc rises a little.
@@ -259,7 +379,8 @@ To watch it, open the frame named `01 Banner in motion` on the "How it works" pa
 
 What was checked and what was not:
 
-- The keyframes were read back from the file after they were first written, and every timeline reported ten seconds. They were not read back again after the cover change, which removed layers and left the remaining tracks alone.
+- The keyframes were read back from the file after they were first written, and again on 13 December after the disc's path was shortened: thirteen discs, each with a ten-second timeline, and the first and last keyframes still match.
+- The disc's path was checked against the measured position of the text by arithmetic, in [`tools/contrast_check.py`](../tools/contrast_check.py). That is a calculation, not a viewing.
 - Figma rendered a ten-second MP4 of the dark banner from the earlier keyframes without an error.
 - Nobody has watched a render or the timeline. The environment that built the file could not download from Figma's file host, and Figma's scripting interface there does not export animated frames. Treat the motion as unreviewed until you have pressed Play.
 
@@ -283,7 +404,11 @@ Figma keeps each of these in the file's version history, under these names:
 | Designed covers in place of footage | The cover system, before the session rows and the How it works page followed |
 | Designed covers, session figures, How it works brought in line | The colour covers, complete |
 | Before the quiet direction (colour covers) | The same, saved on 11 December as a restore point |
-| Quiet direction: lists, large type, a Home that ends | The current state, and the one to review |
+| Quiet direction: lists, large type, a Home that ends | The quiet direction as it was first saved, in black and white |
+| Before cozy colour (quiet black and white) | The same, saved on 13 December as a restore point. Restore this one to take the colour out |
+| Cozy colour: warm neutrals, one colour per program | The colour pass, before the Creator page disc was moved |
+| Cozy colour, with the banner light clear of the text | The same, with that disc moved |
+| Cozy colour, reviewed | The current state, and the one to review |
 
 ## Sources
 

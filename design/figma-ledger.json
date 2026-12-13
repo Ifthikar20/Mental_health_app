@@ -70,7 +70,7 @@
         "creator banner": "32:1786"
       }
     },
-    "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #08080A @0.50, Light -> glass/day #FAFAFB @0.70",
+    "glassVariable": "color/bg/glass-pane (VariableID:41:2848): Dark -> glass/night #0D0A08 @0.50, Light -> glass/day #FCF8F2 @0.55",
     "backgroundBlur": 36
   },
   "footage": {
@@ -79,7 +79,7 @@
     "paintStyles": [],
     "status": "No longer used in the designs since the cover system. The ten art/* image styles became the ten cover/* flat colours."
   },
-  "avatarTones": "paint styles tone/01..10, all ink/800 since 11 December",
+  "avatarTones": "paint styles tone/01..10: ten warm tones since 13 December, listed under cozy.paintStyles (all ink/800 from 11 to 13 December)",
   "components": {
     "Wordmark": "3:61",
     "Button": "3:76",
@@ -183,9 +183,13 @@
     "modern direction": "2431569789278067190",
     "community only, reader, floating tabs": "2431568143796961943",
     "designed covers in place of footage": "2431581201017107937",
-    "designed covers, session figures, how it works in line (current)": "2431574763408276731",
+    "designed covers, session figures, how it works in line": "2431574763408276731",
     "before the quiet direction (colour covers)": "2431767014185095775",
-    "quiet direction: lists, large type, a Home that ends (current)": "2431763595410139825"
+    "quiet direction: lists, large type, a Home that ends": "2431763595410139825",
+    "before cozy colour (quiet black and white)": "2432521966914119291",
+    "cozy colour: warm neutrals, one colour per program": "2432506306385802924",
+    "cozy colour, with the banner light clear of the text": "2432513664172470731",
+    "cozy colour, reviewed (current)": "2432528116777363039"
   },
   "howItWorks": {
     "page": "56:2852",
@@ -228,7 +232,31 @@
     "trailers": [
       "66:2852",
       "66:2932"
-    ]
+    ],
+    "discs": {
+      "opacity": "0s 0.75, 2.5s 0.34, 7s 0.90, 10s 0.75 on every banner disc",
+      "travel at 5s (x, y), back to 0 at 10s": {
+        "Home banners 55:2853, 55:2892 and board 01 copies 56:2891, 56:2983": [
+          -48,
+          36
+        ],
+        "Creator page banners 55:3009, 55:3048": [
+          -16,
+          14
+        ],
+        "board 02 copies 56:3080, 56:3175, 56:3270, 56:3365 (scale 0.43)": [
+          -21,
+          15
+        ],
+        "board 03 copy 107:2854 (scale 0.5)": [
+          -24,
+          18
+        ]
+      },
+      "trailers 66:2855, 66:2935": "TRANSLATION_Y 0, -26 at 5s, 0",
+      "before 13 December": "banner discs travelled -260, 70 at full size",
+      "readBack": "13 December, after the change. Not watched."
+    }
   },
   "programTrailer": {
     "Dark": "66:2852",
@@ -238,25 +266,16 @@
       "Light": "32:1588"
     }
   },
-  "direction": "v5, 11 December: quiet. Lists and large type in black, white, grey and one amber accent. Home ends. No cards and no cover colours.",
+  "direction": "v6, 13 December: cozy colour on the quiet layout. Warm neutrals, one colour per program, amber for the member's own state, a wash of the featured program's colour and an amber disc on the banners. The layout is still the quiet direction's.",
   "covers": {
     "paintStyles": {
-      "cover/01 .. cover/10": "ink/800 (neutral)",
-      "tone/01 .. tone/10": "ink/800 (neutral)"
+      "cover/01 .. cover/10": "deep warm colours since 13 December, listed under cozy.paintStyles (ink/800 from 11 to 13 December)",
+      "tone/01 .. tone/10": "warm mid tones since 13 December, listed under cozy.paintStyles (ink/800 from 11 to 13 December)"
     },
-    "programs": {
-      "Sleep and winding down": "cover/03 aubergine",
-      "Steady under pressure": "cover/02 deep water",
-      "The quiet hour": "cover/06 night",
-      "Scrolling less": "cover/09 sea glass",
-      "Soft mornings": "cover/05 dawn",
-      "Boundaries at work": "cover/07 clay",
-      "The worry loop": "cover/10 plum",
-      "Steady mornings": "cover/01 ember"
-    },
+    "programs": "Superseded. The cover names recorded here on 10 December no longer exist; cozy.programVariables holds each program's colour",
     "figureRule": "session number, else the length of a single practice, else the day of a live session",
     "figureLayer": "cover figure, in the Title card and Session row components",
-    "status": "Superseded on 11 December. All cover/* and tone/* paint styles now resolve to ink/800, and the Title card, Poster card and Creator card components are no longer used on the Screens page."
+    "status": "Superseded on 11 December: the Title card, Poster card and Creator card components are no longer used on the Screens page. On 13 December the cover/* and tone/* paint styles were given warm colours again and renamed (cover/03 plum, tone/03 plum and so on). Only cover/03 plum is used on the screens, for the trailer and the player."
   },
   "reader": {
     "Dark": "76:2719",
@@ -264,7 +283,7 @@
     "book": "A quieter evening, by Maya Okafor (both invented)"
   },
   "newVariables": {
-    "color/text/reading": "VariableID:76:2715 (Dark -> mist/200 #D4D4DA, Light -> ink/800)",
+    "color/text/reading": "VariableID:76:2715 (Dark -> mist/200 #DAD2C8, Light -> ink/800 #27221D)",
     "mist/200": "VariableID:76:2714"
   },
   "tabs": "Tab component 18:327 is a pill; tab rows are floating glass bars with no dividing line",
@@ -276,7 +295,8 @@
       "who they are",
       "tabs",
       "fade into page"
-    ]
+    ],
+    "disc": "55:3009 (Dark) and 55:3048 (Light): 280 across at x 650, y 30 in the banner since 13 December (437 across at 422, -48 before)"
   },
   "quiet": {
     "home": {
@@ -288,12 +308,258 @@
       ],
       "height": 2012
     },
-    "rows": "plain frames named 'row / <title>': figure (Sofia Sans Extra Condensed Bold 44), title, one line of detail, one small button",
-    "index": "plain frames named 'program / <title>': name at 72 in the condensed capitals; started programs in text/primary with the place in text/accent",
+    "rows": "plain frames named 'row / <title>': figure (Sofia Sans Extra Condensed Bold 44, in its program's colour, or text/primary when it belongs to none), title, one line of detail, one small button",
+    "index": "plain frames named 'program / <title>': name at 72 in the condensed capitals, in its program's colour since 13 December; started programs show the place in text/accent",
     "creators": "plain frames named 'creator / <name>' on screen 05",
-    "sessionRow": "component 18:302: thumbnail hidden, number shown at 30 in the condensed face",
-    "bannerBackground": "color/bg/subtle",
-    "bannerDisc": "color/bg/inverse at 12%",
-    "videoSurface": "ink/800 in both themes"
+    "sessionRow": "component 18:302: thumbnail hidden, number shown at 30 in the condensed face; Default and Done in color/program/plum, Playing in text/accent",
+    "bannerBackground": "color/program/plum-wash since 13 December (color/bg/subtle before)",
+    "bannerDisc": "color/bg/action with the layer at 75% since 13 December (color/bg/inverse at 12% before)",
+    "videoSurface": "paint style cover/03 plum, #3B2A40, since 13 December (ink/800 before)"
+  },
+  "cozy": {
+    "date": "2026-12-13",
+    "request": "add some colour, in cozy tones",
+    "rule": "Colour belongs to a program: its name and anything that is part of it wear the program's colour. What belongs to no program stays in text/primary. Amber marks what is the member's own.",
+    "primitives": {
+      "lamp/500": [
+        "2:13",
+        "#F5B94E"
+      ],
+      "lamp/700": [
+        "32:1482",
+        "#8F5C09"
+      ],
+      "ink/950": [
+        "16:133",
+        "#14110E"
+      ],
+      "ink/900": [
+        "16:134",
+        "#1D1915"
+      ],
+      "ink/800": [
+        "16:135",
+        "#27221D"
+      ],
+      "ink/700": [
+        "16:136",
+        "#362F29"
+      ],
+      "ink/500": [
+        "16:137",
+        "#766B60"
+      ],
+      "mist/500": [
+        "16:138",
+        "#948A80"
+      ],
+      "mist/400": [
+        "16:139",
+        "#BDB3A8"
+      ],
+      "mist/200": [
+        "76:2714",
+        "#DAD2C8"
+      ],
+      "sand/50": [
+        "16:140",
+        "#F7F2EA"
+      ],
+      "white/a12": [
+        "16:141",
+        "#FFF4E4 @0.12"
+      ],
+      "white/a20": [
+        "16:142",
+        "#FFF4E4 @0.20"
+      ],
+      "ink/a72": [
+        "16:143",
+        "#0D0B09 @0.72"
+      ],
+      "paper/0": [
+        "32:1475",
+        "#FCF9F3"
+      ],
+      "paper/50": [
+        "32:1476",
+        "#F6F0E7"
+      ],
+      "paper/100": [
+        "32:1477",
+        "#EEE6DA"
+      ],
+      "paper/200": [
+        "32:1478",
+        "#E0D6C8"
+      ],
+      "slate/400": [
+        "32:1479",
+        "#8A7F74"
+      ],
+      "slate/500": [
+        "32:1480",
+        "#6E645A"
+      ],
+      "slate/600": [
+        "32:1481",
+        "#5A5048"
+      ],
+      "ink/a06": [
+        "32:1483",
+        "#2A1F14 @0.06"
+      ],
+      "ink/a12": [
+        "32:1484",
+        "#2A1F14 @0.12"
+      ],
+      "glass/night": [
+        "41:2846",
+        "#0D0A08 @0.50"
+      ],
+      "glass/day": [
+        "41:2847",
+        "#FCF8F2 @0.55"
+      ]
+    },
+    "roleChanged": "color/border/accent (VariableID:16:149): Light now points to lamp/700 (lamp/500 before)",
+    "programVariables": {
+      "color/program/plum": {
+        "id": "VariableID:100:1927",
+        "Dark": "#D4A9CC",
+        "Light": "#7B4A74",
+        "program": "Sleep and winding down"
+      },
+      "color/program/sage": {
+        "id": "VariableID:100:1928",
+        "Dark": "#A8C3A0",
+        "Light": "#4B6E48",
+        "program": "Steady under pressure"
+      },
+      "color/program/dusk": {
+        "id": "VariableID:100:1929",
+        "Dark": "#9FB7D4",
+        "Light": "#3F5F86",
+        "program": "The quiet hour"
+      },
+      "color/program/terracotta": {
+        "id": "VariableID:100:1930",
+        "Dark": "#E8A47E",
+        "Light": "#9E502C",
+        "program": "Scrolling less"
+      },
+      "color/program/rose": {
+        "id": "VariableID:100:1931",
+        "Dark": "#E8A6A1",
+        "Light": "#A04E50",
+        "program": "Soft mornings"
+      },
+      "color/program/spruce": {
+        "id": "VariableID:100:1932",
+        "Dark": "#8FC2B6",
+        "Light": "#2D6C62",
+        "program": "Boundaries at work"
+      },
+      "color/program/caramel": {
+        "id": "VariableID:100:1933",
+        "Dark": "#D9B07A",
+        "Light": "#80592A",
+        "program": "The worry loop"
+      },
+      "color/program/olive": {
+        "id": "VariableID:100:1934",
+        "Dark": "#BFBC7E",
+        "Light": "#66631F",
+        "program": "Steady mornings"
+      },
+      "color/program/plum-wash": {
+        "id": "VariableID:100:1935",
+        "Dark": "#4A3052",
+        "Light": "#D9BFD6",
+        "use": "Background video in the banners"
+      }
+    },
+    "paintStyles": {
+      "tone": {
+        "01 brick": "#8E4638",
+        "02 sage": "#4B6E48",
+        "03 plum": "#7B4A74",
+        "04 olive": "#66631F",
+        "05 rose": "#A04E50",
+        "06 dusk": "#3F5F86",
+        "07 spruce": "#2D6C62",
+        "08 heather": "#6C6690",
+        "09 terracotta": "#A3532E",
+        "10 caramel": "#80592A"
+      },
+      "cover": {
+        "01 brick": "#3F221C",
+        "02 sage": "#26382A",
+        "03 plum": "#3B2A40",
+        "04 olive": "#33321A",
+        "05 rose": "#4A2628",
+        "06 dusk": "#243449",
+        "07 spruce": "#1D3B37",
+        "08 heather": "#2C2A3A",
+        "09 terracotta": "#4A2A1C",
+        "10 caramel": "#40301C"
+      },
+      "avatars": {
+        "MO": "03 plum",
+        "LP": "02 sage",
+        "PR": "10 caramel",
+        "TR": "06 dusk",
+        "EN": "04 olive",
+        "DO": "07 spruce",
+        "AB": "09 terracotta",
+        "MH": "08 heather",
+        "HM": "05 rose",
+        "JA": "01 brick"
+      }
+    },
+    "componentsChanged": {
+      "Option row 3:118": "State=Selected: stroke color/border/accent, tick color/icon/accent",
+      "Week strip 4:88": "the two 'done' dots: color/icon/accent",
+      "Slider 4:110": "'filled': color/bg/action",
+      "Space item 27:1119": "the hidden 32 square 'art' became a 10 pixel 'colour dot', shown, in a program colour set on each instance",
+      "Session row 18:302": "numbers in color/program/plum (Default, Done)"
+    },
+    "layersByName": {
+      "program / <title> > figure": "the program's colour",
+      "row / <title> > figure": "the program's colour, or text/primary for Check in and the two single sessions",
+      "space name (07 Community)": "color/program/plum",
+      "program link, program title (04 Watch)": "color/program/plum",
+      "chapter title (11 Reader)": "color/program/plum",
+      "where (10 Write a post)": "the words 'Sleep and winding down' in color/program/plum",
+      "the large title in 03 Program": "color/program/plum"
+    },
+    "setByHand": {
+      "fade into page": {
+        "84:3064": "#14110E",
+        "71:2722": "#14110E",
+        "84:3065": "#FCF9F3",
+        "71:2737": "#FCF9F3",
+        "107:2859 (board 03)": "#14110E"
+      },
+      "softening": "on the layer, not on the fill: banner discs 75%, trailer discs 66:2855 and 66:2935 80%"
+    },
+    "checks": {
+      "script": "tools/contrast_check.py",
+      "colourPairs": 124,
+      "belowTheBar": 0,
+      "textLayersAgainstTheDiscPath": 19,
+      "withinReach": 0,
+      "boundPaintsComparedWithTheirVariable": 3956,
+      "off": 0,
+      "rendered": "all 22 screens and all 9 boards after the colour changes; the two Creator page banners and board 03 again after the last edits to them",
+      "notChecked": "motion, and the colours on a real screen"
+    },
+    "restore": "Before cozy colour (quiet black and white), version 2432521966914119291",
+    "versions": {
+      "restore point": "Before cozy colour (quiet black and white), 2432521966914119291",
+      "first save": "Cozy colour: warm neutrals, one colour per program, 2432506306385802924",
+      "second save": "Cozy colour, with the banner light clear of the text, 2432513664172470731",
+      "current": "Cozy colour, reviewed, 2432528116777363039"
+    }
   }
 }

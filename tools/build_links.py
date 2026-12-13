@@ -65,10 +65,11 @@ DOCS = [
     ("docs/architecture/07-real-world-references.md", "How real streaming services are built, and what each means here"),
     ("docs/architecture/08-no-downloads-and-the-reader.md", "Nothing leaves as a file: the built-in reader, the DRM decision, and where protection stops"),
     ("docs/architecture/traffic_model.py", "The calculator behind every figure"),
-    ("design/README.md", "How the Figma file is organised: the cover system, the reader, the Creator page header and its scroll notes, the glass banner"),
+    ("design/README.md", "How the Figma file is organised: the layout, the colour system, the reader, the Creator page header and its scroll notes, the glass banner"),
     ("design/references.md", "Which parts of the designs read as generated, what was changed, and the Dribbble shots that were looked at"),
     ("design/figma-ledger.json", "Node ids for every screen, board, component and style"),
     ("design/footage/", "Stand-in footage: the generator and the ten stills used in the designs"),
+    ("tools/contrast_check.py", "Checks every colour pair in the designs for contrast, and the banner disc's path against the text"),
 ]
 
 
